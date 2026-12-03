@@ -61,7 +61,7 @@
             ? 'Not fully working (' + bad.length + '): ' + bad.map(function (a) { return a.app + ' = ' + WORD[a.status]; }).join('; ') + '.'
             : 'No app is reported down or having issues.');
           if (unknown.length) lines.push('Unknown (' + unknown.length + '): ' + unknown.map(function (a) { return a.app; }).join(', ') + '.');
-          lines.push('All other apps are up. Pass "provider" (e.g. chatgpt, claude, openai) for one app.');
+          lines.push((bad.length || unknown.length ? 'All other apps are up. ' : '') + 'Pass "provider" (e.g. chatgpt, claude, openai) for one app.');
           return clip(lines.join('\n'));
         }
         var hits = apps.filter(function (a) { return norm(a.id) === want || norm(a.app) === want; });
