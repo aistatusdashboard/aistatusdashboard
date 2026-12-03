@@ -137,6 +137,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
+        {/* WebMCP: registers this site's tools (status.get_summary,
+            incidents.search, incidents.get) for agents inside the browser.
+            Does nothing where WebMCP is missing. The version is the script's
+            content hash (next.config.js). */}
+        <script src={`/webmcp.js?v=${process.env.WEBMCP_VERSION}`} defer />
+
         {/* Consent mode defaults, set in the initial HTML BEFORE GA loads its
             config (below) so the first hit already respects the choice. The
             gtag.js load, config, and — crucially — SPA route-change page_views

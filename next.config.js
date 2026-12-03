@@ -4,8 +4,29 @@ const buildId =
   process.env.COMMIT_SHA ||
   `build-${Date.now()}`;
 
+// /webmcp.js is loaded on every page as /webmcp.js?v=<hash of its content>, so
+// a change to the script reaches visitors at once instead of waiting out a
+// cached copy. Computed here, at build time, and inlined into the layout.
+const webmcpVersion = require('crypto')
+  .createHash('sha256')
+  .update(require('fs').readFileSync(require('path').join(__dirname, 'public', 'webmcp.js')))
+  .digest('hex')
+  .slice(0, 12);
+
+// Chrome origin trial token for WebMCP, sent on every response so Chrome turns
+// document.modelContext on for this site without a flag. Not a secret: it is
+// tied to https://aistatusdashboard.com (and subdomains) and is public by design.
+// EXPIRES 2027-03-29 (the trial runs to Chrome 162). Renew or remove before then:
+// https://developer.chrome.com/origintrials/ -> My Registrations -> WebMCP.
+// Registered 2026-12-03.
+const WEBMCP_ORIGIN_TRIAL_TOKEN =
+  'Ar1anvaRiCa3z+4iZSwYyWbgPdnnYYJwUB1i6L0d7Tns0xxQr1A8vy7Z1y+jUzopNJHgpuBIshmALMUA6BMTYw4AAABoeyJvcmlnaW4iOiJodHRwczovL2Fpc3RhdHVzZGFzaGJvYXJkLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0=';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    WEBMCP_VERSION: webmcpVersion,
+  },
   experimental: {
     optimizeServerReact: true,
   },
@@ -112,6 +133,7 @@ const nextConfig = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'Origin-Trial', value: WEBMCP_ORIGIN_TRIAL_TOKEN },
       {
         key: 'Content-Security-Policy',
         value: [
