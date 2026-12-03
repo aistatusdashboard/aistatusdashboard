@@ -114,7 +114,6 @@ const nextConfig = {
       { source: '/changelog', destination: '/incidents', permanent: true },
       { source: '/system-health', destination: '/', permanent: true },
       { source: '/ai', destination: '/about', permanent: true },
-      { source: '/mcp', destination: '/about', permanent: true },
     ];
   },
   async rewrites() {

@@ -1,11 +1,13 @@
 # AI Status (aistatusdashboard.com)
 
-The official status of 26 consumer AI apps in one place, in plain English —
+The official status of 44 consumer AI apps in one place, in plain English —
 each provider's own status page, read every five minutes.
 
 ## Machine-readable (for assistants and agents)
-- Live status of all 26 apps as JSON → https://aistatusdashboard.com/status.json
+- Live status of all 44 apps as JSON → https://aistatusdashboard.com/status.json
 - Incident feed (RSS) → https://aistatusdashboard.com/rss.xml
+- MCP server (Streamable HTTP, no sign-in; tools: status_get_summary, incidents_search, incidents_get) → https://aistatusdashboard.com/mcp
+- The same three tools are registered in the browser through WebMCP on every page
 - Most-reliable ranking (30-day uptime) → https://aistatusdashboard.com/reliability
 
 ## What you can answer from this site

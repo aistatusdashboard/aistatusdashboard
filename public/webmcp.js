@@ -1,15 +1,13 @@
 /* WebMCP tools for aistatusdashboard.com.
  *
  * WebMCP (W3C Web Machine Learning CG draft) lets a page register tools that an
- * agent inside the browser can call. These three mirror tools of the MCP server
- * this site ran until the consumer rebuild (b3da02f) - same names, same meaning -
- * and read only this site's own public, same-origin data:
- *   status.get_summary  <- /status.json, /api/public/v1/casual/status
- *   incidents.search    <- /rss.xml (the 25 most recent incidents)
- *   incidents.get       <- the incident page's own schema.org data
- * The other four old tools (status.get_health_matrix, metrics.query,
- * recommendations.get_fallback_plan, policy.generate) have no endpoint on the
- * site any more, so they are not registered.
+ * agent inside the browser can call. These three mirror the tools of this site's
+ * MCP server (https://aistatusdashboard.com/mcp, lib/mcp/tools.ts) - same names,
+ * same meaning; keep the two in step - and read only this site's own public,
+ * same-origin data, never the MCP server:
+ *   status_get_summary  <- /status.json, /api/public/v1/casual/status
+ *   incidents_search    <- /rss.xml (the 25 most recent incidents)
+ *   incidents_get       <- the incident page's own schema.org data
  *
  * Loaded on every page as /webmcp.js?v=<content hash> (see next.config.js and
  * app/layout.tsx). It must never break a page: without WebMCP it does nothing.
@@ -134,7 +132,7 @@
           var when = new Date(i.when);
           lines.push('- [' + (i.ongoing ? 'ongoing' : 'resolved') + '] ' + i.title + ' | ' + (isNaN(when) ? i.when : when.toISOString().slice(0, 16) + 'Z') + ' | id ' + i.id);
         });
-        lines.push('Use incidents.get with an id for details.');
+        lines.push('Use incidents_get with an id for details.');
         return clip(lines.join('\n'));
       }).catch(function (error) {
         return 'Could not read the incident feed: ' + (error && error.message ? error.message : error);
@@ -146,7 +144,7 @@
       var fromUrl = incidentId(id);
       if (fromUrl) id = fromUrl;
       if (!/^[a-z0-9-]+:[A-Za-z0-9_-]+$/.test(id)) {
-        return Promise.resolve('incident_id must look like "provider:id" (for example openai:01M5GPE9C4E19HE461P8JAMYXD). Find ids with incidents.search.');
+        return Promise.resolve('incident_id must look like "provider:id" (for example openai:01M5GPE9C4E19HE461P8JAMYXD). Find ids with incidents_search.');
       }
       var page = '/incidents/' + encodeURIComponent(id);
       return fetch(page, { credentials: 'omit' }).then(function (res) {
@@ -183,7 +181,7 @@
 
     var TOOLS = [
       {
-        name: 'status.get_summary',
+        name: 'status_get_summary',
         description:
           'Is an AI app down right now? Returns the current official status of ChatGPT, Claude, Gemini and about 40 other AI apps, read from each provider\'s own status page every 5 minutes. With no argument it lists every app that is down or having issues; with "provider" it returns that one app.',
         inputSchema: {
@@ -197,7 +195,7 @@
         execute: statusSummary,
       },
       {
-        name: 'incidents.search',
+        name: 'incidents_search',
         description:
           'Search the 25 most recent incidents reported on AI providers\' official status pages (ChatGPT, Claude, Gemini, Copilot and others). Filter by app or provider, text, ongoing only, or start date. Returns titles, times and incident ids.',
         inputSchema: {
@@ -215,9 +213,9 @@
         execute: searchIncidents,
       },
       {
-        name: 'incidents.get',
+        name: 'incidents_get',
         description:
-          'Fetch one incident by its stable id (from incidents.search): title, whether it is resolved, start and end time, the provider\'s latest update and a link to the provider\'s own report.',
+          'Fetch one incident by its stable id (from incidents_search): title, whether it is resolved, start and end time, the provider\'s latest update and a link to the provider\'s own report.',
         inputSchema: {
           type: 'object',
           properties: {
