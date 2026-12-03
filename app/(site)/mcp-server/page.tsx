@@ -13,12 +13,13 @@ const REGISTRY_URL = `https://registry.modelcontextprotocol.io/v0/servers?search
 const WEBMCP_SOURCE = 'https://github.com/aistatusdashboard/aistatusdashboard/blob/main/public/webmcp.js';
 const APP_COUNT = listCasualApps().length;
 
-// Title words: "ai status" and "mcp server" are what people search (Google
-// Trends, US, 12 months to Dec 2026: ai status 41, mcp server 21, web mcp 1,
-// webmcp <1, llms.txt 1), and "ai status" is what this site already earns
-// impressions on in Search Console.
-const TITLE = 'AI Status MCP Server & WebMCP Tools: Is ChatGPT Down?';
-const DESCRIPTION = `MCP server and WebMCP tools that tell an AI agent whether ChatGPT, Claude, Gemini and ${APP_COUNT - 3} other AI apps are down. ${MCP_TOOLS.length} read-only tools, no sign-in, official status read every 5 minutes.`;
+// Title words come from Google Trends (US, 12 months to 2026-12-03, averages
+// on one chart): ai agents 45, ai status 36, mcp server 21, claude code status 2,
+// llms.txt 1, web mcp 1, webmcp <1 - with "webmcp chrome" and "webmcp google" as
+// rising breakouts. "ai status" is also what this site already earns in Search
+// Console. So: the two big terms the page is honestly about, then WebMCP.
+const TITLE = 'AI Status MCP Server & WebMCP for AI Agents: Is ChatGPT Down?';
+const DESCRIPTION = `MCP server and Chrome WebMCP tools that tell AI agents whether ChatGPT, Claude, Gemini and ${APP_COUNT - 3} other AI apps are down. ${MCP_TOOLS.length} read-only tools, no sign-in, official status read every 5 minutes.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
