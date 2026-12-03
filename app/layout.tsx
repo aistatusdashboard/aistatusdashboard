@@ -23,7 +23,7 @@ const googleSiteVerificationTokens = [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Is ChatGPT down? Live status for your AI apps | AI Status',
+    default: 'AI Status: Is ChatGPT, Claude or Gemini Down Right Now?',
     template: '%s | AI Status',
   },
   description:

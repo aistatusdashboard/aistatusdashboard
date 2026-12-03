@@ -84,3 +84,32 @@ jobs:
           done
           html=$(curl -sS "https://aistatusdashboard.com/")
           echo "$html" | grep -qi "checked\|All quiet\|having issues\|Checking every AI" || (echo "Homepage missing live verdict" && exit 1)
+
+      # Tell Bing, DuckDuckGo and the other IndexNow engines that the pages whose
+      # content comes from the code (not from the 5-minute status reads) may have
+      # changed. New incident pages are pinged by the ingest cron as they appear.
+      # Best-effort: a failed ping never fails the deploy.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          key=5142c04c98fd0a6b3208e2a7f790351e
+          curl -sS -m 20 -o /dev/null -w "IndexNow: HTTP %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{
+              \"host\": \"aistatusdashboard.com\",
+              \"key\": \"${key}\",
+              \"keyLocation\": \"https://aistatusdashboard.com/${key}.txt\",
+              \"urlList\": [
+                \"https://aistatusdashboard.com/\",
+                \"https://aistatusdashboard.com/mcp-server\",
+                \"https://aistatusdashboard.com/how-it-works\",
+                \"https://aistatusdashboard.com/about\",
+                \"https://aistatusdashboard.com/reliability\",
+                \"https://aistatusdashboard.com/incidents\",
+                \"https://aistatusdashboard.com/embed\",
+                \"https://aistatusdashboard.com/blog\",
+                \"https://aistatusdashboard.com/claude-code\",
+                \"https://aistatusdashboard.com/claude-cowork\"
+              ]
+            }"

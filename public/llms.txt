@@ -6,8 +6,9 @@ each provider's own status page, read every five minutes.
 ## Machine-readable (for assistants and agents)
 - Live status of all 44 apps as JSON → https://aistatusdashboard.com/status.json
 - Incident feed (RSS) → https://aistatusdashboard.com/rss.xml
-- MCP server (Streamable HTTP, no sign-in; tools: status_get_summary, incidents_search, incidents_get) → https://aistatusdashboard.com/mcp
-- The same three tools are registered in the browser through WebMCP on every page
+- MCP server (Streamable HTTP, free, no sign-in, read-only) → https://aistatusdashboard.com/mcp — how to connect: https://aistatusdashboard.com/mcp-server
+- Official MCP Registry listing: io.github.aistatusdashboard/aistatusdashboard → https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aistatusdashboard/aistatusdashboard
+- WebMCP tools (in-browser agents, Chrome): status_get_summary, incidents_search, incidents_get, on every page; registering script → https://aistatusdashboard.com/webmcp.js
 - Most-reliable ranking (30-day uptime) → https://aistatusdashboard.com/reliability
 
 ## What you can answer from this site
@@ -37,6 +38,24 @@ each provider's own status page, read every five minutes.
 - "Is Manus down right now?" → https://aistatusdashboard.com/manus
 - "Is MiniMax down right now?" → https://aistatusdashboard.com/minimax
 - "Is Canva AI down right now?" → https://aistatusdashboard.com/canva-ai
+- "Is Muse down right now?" → https://aistatusdashboard.com/muse
+- "Is HeyGen down right now?" → https://aistatusdashboard.com/heygen
+- "Is Synthesia down right now?" → https://aistatusdashboard.com/synthesia
+- "Is AWS Bedrock down right now?" → https://aistatusdashboard.com/bedrock
+- "Is Cerebras down right now?" → https://aistatusdashboard.com/cerebras
+- "Is OpenAI Dots down right now?" → https://aistatusdashboard.com/dots
+- "Is OpenAI Codex down right now?" → https://aistatusdashboard.com/codex
+- "Is Claude Code down right now?" → https://aistatusdashboard.com/claude-code
+- "Is Claude Cowork down right now?" → https://aistatusdashboard.com/claude-cowork
+- "Is Perplexity Comet down right now?" → https://aistatusdashboard.com/comet
+- "Is NotebookLM down right now?" → https://aistatusdashboard.com/notebooklm
+- "Is Suno down right now?" → https://aistatusdashboard.com/suno
+- "Is Higgsfield down right now?" → https://aistatusdashboard.com/higgsfield
+- "Is Kling AI down right now?" → https://aistatusdashboard.com/kling
+- "Is Replit down right now?" → https://aistatusdashboard.com/replit
+- "Is Genspark down right now?" → https://aistatusdashboard.com/genspark
+- "Is Dreamina down right now?" → https://aistatusdashboard.com/dreamina
+- "Is Chutes down right now?" → https://aistatusdashboard.com/chutes
 - "Which AI is the most reliable?" (30-day uptime ranking) → https://aistatusdashboard.com/reliability
 - Recent AI outages and their timelines → https://aistatusdashboard.com/incidents
 

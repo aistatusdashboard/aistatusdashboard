@@ -42,6 +42,17 @@ export default function HowItWorksPage() {
         </section>
 
         <section className="surface-card p-6 space-y-3">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Your AI can read it too</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            The same status is available to AI agents: a free, read-only{' '}
+            <Link href="/mcp-server" className="underline text-slate-700 dark:text-slate-200">MCP server</Link>, listed in the
+            official MCP Registry, and it works with WebMCP in Chrome, where every page registers the tools{' '}
+            <span className="font-mono">status_get_summary</span>, <span className="font-mono">incidents_search</span> and{' '}
+            <span className="font-mono">incidents_get</span> for the agent in the browser.
+          </p>
+        </section>
+
+        <section className="surface-card p-6 space-y-3">
           <h2 className="text-xl font-semibold text-slate-900 dark:text-white">When we don&apos;t know, we say so</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             If a provider&apos;s page won&apos;t load, or they publish nothing at all, we show

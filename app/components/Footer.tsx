@@ -8,7 +8,7 @@ export default function Footer() {
     <footer role="contentinfo" className="border-t border-slate-200/70 dark:border-slate-800/70 mt-auto">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-center">
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          Independent status checks for the AI apps you use — tested by us, every few minutes.
+          The official status of the AI apps you use, read from each provider&apos;s own page every five minutes.
         </p>
         <div className="text-xs text-slate-500 dark:text-slate-400 space-x-1">
           <Link href="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">
@@ -33,6 +33,10 @@ export default function Footer() {
           <span aria-hidden="true">·</span>
           <Link href="/embed" className="hover:text-slate-900 dark:hover:text-white transition-colors">
             Status badges
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/mcp-server" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+            MCP server
           </Link>
           <span aria-hidden="true">·</span>
           <Link href="/terms" className="hover:text-slate-900 dark:hover:text-white transition-colors">

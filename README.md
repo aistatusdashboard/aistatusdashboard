@@ -18,6 +18,18 @@ How it works:
 - **We never fake a green light.** If a status can't be verified it renders as
   "checking", not "operational".
 
+## Use it in your AI
+
+- **MCP server:** `https://aistatusdashboard.com/mcp` (Streamable HTTP, free, no
+  sign-in, read-only). Tools: `status_get_summary`, `incidents_search`,
+  `incidents_get`. Guide: <https://aistatusdashboard.com/mcp-server>.
+- **Official MCP Registry:** listed as
+  [`io.github.aistatusdashboard/aistatusdashboard`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aistatusdashboard/aistatusdashboard).
+  Changing `server.json` republishes it.
+- **WebMCP (Chrome):** every page registers the same three tools for the agent
+  in the browser, from [`public/webmcp.js`](public/webmcp.js). The Chrome origin
+  trial token is in `next.config.js` and expires 2027-03-29.
+
 ## Stack
 
 Next.js (App Router) · Tailwind CSS · Firebase Firestore · Firebase App Hosting.
@@ -32,6 +44,7 @@ Next.js (App Router) · Tailwind CSS · Firebase Firestore · Firebase App Hosti
 - `/blog` — outage write-ups
 - `/embed` and `/badge/<app-id>` — embeddable live status badges
 - `/rss.xml`, `/status.json` — incident feed and the whole board for machines
+- `/mcp-server` — how to use the site from an AI agent; `/mcp` is the MCP endpoint
 - `/how-it-works`, `/about`, `/privacy`, `/terms`
 
 ## Running locally

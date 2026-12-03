@@ -23,10 +23,16 @@ import { VERDICT_COPY, VERDICT_ORDER, shortName, verdictKey } from '@/lib/ui/ver
 // render only touches Firestore when the data could actually have changed.
 export const dynamic = 'force-dynamic';
 
-const DESCRIPTION =
-  'Is ChatGPT down? Is Claude down? The official status of every major AI app, in one place and in plain English — read from each provider\'s own status page every 5 minutes.';
+// Title and description lead with what this page already earns in Search
+// Console (90 days to 2026-12-02): "ai status" 490 impressions at position 8.5,
+// "ai down" 111, "ai status page" 45, "is ai working today" 36 - against
+// "chatgpt status" 87 at position 28. Google Trends (US, 12 months) puts
+// "ai status" at 41 to llms.txt's 1.
+const TITLE = 'AI Status: Is ChatGPT, Claude or Gemini Down Right Now?';
+const DESCRIPTION = `AI status page for ${listCasualApps().length} AI apps. Is ChatGPT down? Is Claude down? Is AI working today? Each provider's official status, in plain English, read every 5 minutes.`;
 
 export const metadata: Metadata = {
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: {
@@ -283,6 +289,17 @@ export default async function HomePage() {
             <Link href="/compare/chatgpt-vs-gemini" className="underline text-slate-700 dark:text-slate-200">ChatGPT vs Gemini</Link>
             <Link href="/compare/claude-vs-gemini" className="underline text-slate-700 dark:text-slate-200">Claude vs Gemini</Link>
           </div>
+        </section>
+
+        {/* Where the site is available outside the browser tab. */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Use it in your AI</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Let your AI agent check this board itself: a free, read-only{' '}
+            <Link href="/mcp-server" className="underline text-slate-700 dark:text-slate-200">AI Status MCP server</Link>, listed in the{' '}
+            <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aistatusdashboard/aistatusdashboard" className="underline text-slate-700 dark:text-slate-200">official MCP Registry</a>
+            , and WebMCP tools for agents in Chrome.
+          </p>
         </section>
 
         {/* Aggregate answers — the broad questions people and assistants ask. */}
