@@ -83,7 +83,8 @@ function latestUpdate(incident: Record<string, any>): string {
   const latest = [...updates]
     .filter((u) => String(u?.body || '').trim())
     .sort((a, b) => Date.parse(String(b.createdAt || '')) - Date.parse(String(a.createdAt || '')))[0];
-  return latest ? String(latest.body).replace(/\s+/g, ' ').trim() : '';
+  // Providers' updates sometimes carry markup (<br />, <p>); an agent wants text.
+  return latest ? String(latest.body).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
 }
 
 const isResolved = (incident: Record<string, any>) =>
