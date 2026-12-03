@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aistatusdashboard/aistatusdashboard",
+  "title": "AI Status",
+  "description": "Is an AI app down? Live official status and incidents for ChatGPT, Claude, Gemini and 40 more.",
+  "version": "2.0.0",
+  "repository": {
+    "url": "https://github.com/aistatusdashboard/aistatusdashboard",
+    "source": "github"
+  },
+  "websiteUrl": "https://aistatusdashboard.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aistatusdashboard.com/mcp"
+    }
+  ]
+}
