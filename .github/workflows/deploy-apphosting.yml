@@ -9,6 +9,9 @@ on:
     paths-ignore:
       - '**/*.md'
       - 'docs/**'
+      # The Android wrapper is built and uploaded to Play by hand; it is not
+      # part of the site.
+      - 'android/**'
       - '.github/ISSUE_TEMPLATE/**'
       - 'LICENSE'
 
