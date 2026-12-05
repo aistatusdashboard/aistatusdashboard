@@ -27,6 +27,9 @@ export default function TermsPage() {
             sources. We do not guarantee uptime, accuracy, or availability of this service.
           </p>
           <p>
+            AI Status is a general-audience tool. You must be 13 or older to use it.
+          </p>
+          <p>
             Don&apos;t abuse the site: no scraping at disruptive rates, no spamming the report
             button, and automated access must respect robots.txt.
           </p>

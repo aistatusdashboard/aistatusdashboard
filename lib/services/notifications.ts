@@ -4,6 +4,7 @@ import { log } from '@/lib/utils/logger';
 import { FieldValue } from 'firebase-admin/firestore';
 import { buildUnsubscribeUrl } from '@/lib/utils/unsubscribe-token';
 import { appIdForProvider } from '@/lib/casual/app-lookup';
+import { sendPushToTopic } from '@/lib/services/push';
 
 export class NotificationService {
     async notifyStatusChange(
@@ -26,6 +27,7 @@ export class NotificationService {
         await Promise.all([
             this.queueEmailNotifications(current, previous, changeType),
             this.sendWebhooks(current, previous, changeType),
+            this.sendPush(current, changeType),
         ]);
     }
 
@@ -110,6 +112,23 @@ export class NotificationService {
         if (count > 0) {
             await batch.commit();
             log('info', `Queued ${count} email notifications`);
+        }
+    }
+
+    /** Web push to devices that asked about this provider. Same wording as
+     *  the email subject; a failure here never blocks email or webhooks. */
+    private async sendPush(current: StatusResult, type: string) {
+        try {
+            const name = current.displayName || current.name;
+            const text =
+                type === 'recovery'
+                    ? { title: `${name} is back up`, body: 'The provider reports it is working normally again.' }
+                    : type === 'incident'
+                      ? { title: `${name} is down`, body: 'The provider reports an outage. It is probably not you.' }
+                      : { title: `${name} is having issues`, body: 'The provider reports some things may fail or feel slow.' };
+            await sendPushToTopic(current.id, { ...text, url: `/${appIdForProvider(current.id)}`, tag: `status-${current.id}` });
+        } catch (error) {
+            log('warn', 'Push notification failed', { error, provider: current.id });
         }
     }
 

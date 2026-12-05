@@ -14,6 +14,7 @@ import { OG_BASE } from '@/lib/ui/metadata';
 import { categoryForApp, rivalFor, comparePath } from '@/lib/ui/categories';
 import { APP_DESCRIPTIONS } from '@/lib/casual/descriptions';
 import NotifyInlineForm from '@/app/components/NotifyInlineForm';
+import PushToggle from '@/app/components/PushToggle';
 import CasualReportPanel from '@/app/components/casual/CasualReportPanel';
 import CasualShareButton from '@/app/components/casual/CasualShareButton';
 import SharePrompt from '@/app/components/casual/SharePrompt';
@@ -415,6 +416,9 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
             />
           </section>
         )}
+
+        {/* Per-app push switch (shown only where the browser supports web push). */}
+        <PushToggle topic={app.providerId} name={name} />
 
         <section className="flex flex-wrap items-center justify-center gap-4">
           <CasualShareButton text={`${answer} ${status.headline}`} path={`/${app.id}`} where="app" />

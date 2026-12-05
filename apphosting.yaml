@@ -39,6 +39,14 @@ env:
     value: "false"
   - variable: SMTP_FROM
     value: "AI Status <hello@aistatusdashboard.com>"
+  # Web push (VAPID). The public key is public by design; the private key is in
+  # Secret Manager as VAPID_PRIVATE_KEY.
+  - variable: NEXT_PUBLIC_VAPID_PUBLIC_KEY
+    value: "BA8m1pGWcmG3udZRcSm1m3_vUEcapPZX4rbYTy7rKNkRj4LEjKNv8WQly-Pu2-ryN6zrG4pwWaxs7vNssOh5NsU"
+  - variable: VAPID_SUBJECT
+    value: "mailto:hello@aistatusdashboard.com"
+  - variable: VAPID_PRIVATE_KEY
+    secret: "VAPID_PRIVATE_KEY"
   - variable: APP_ALLOW_OPEN_CRON
     value: "false"
   - variable: PROBE_ENABLED

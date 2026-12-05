@@ -153,7 +153,14 @@ const nextConfig = {
     // route-level `revalidate = 60` (App Hosting stamps it `private`, but the
     // 60s server-side ISR cache still spares the container). This cap is at the
     // App Hosting / CDN layer, not something the app can override.
-    return [{ source: '/:path*', headers: security }];
+    return [
+      { source: '/:path*', headers: security },
+      // The service worker must be revalidated on every load, or a fix to it
+      // could sit behind a cached copy on people's phones.
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Service-Worker-Allowed', value: '/' }] },
+      // Android checks this file to let the Play app open the site full screen.
+      { source: '/.well-known/assetlinks.json', headers: [{ key: 'Content-Type', value: 'application/json' }, { key: 'Cache-Control', value: 'public, max-age=300' }] },
+    ];
   },
   generateBuildId: async () => {
     return buildId;

@@ -5,13 +5,13 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { geistSans, geistMono } from './fonts';
 import { Suspense } from 'react';
 import { Providers } from './providers';
-import Script from 'next/script';
 import GlobalErrorHandler from './components/GlobalErrorHandler';
 import OfflineIndicator from './components/OfflineIndicator';
 import GoogleAnalytics from './components/GoogleAnalytics';
 import { GoogleAnalytics as GA4Script } from '@next/third-parties/google';
 import InteractionTracker from './components/InteractionTracker';
 import CookieConsentBanner from './components/CookieConsentBanner';
+import ServiceWorkerClient from './components/ServiceWorkerClient';
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-ZV3PS0MPQ7';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aistatusdashboard.com';
@@ -121,7 +121,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0b1021" media="(prefers-color-scheme: dark)" />
         <meta name="color-scheme" content="light dark" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -184,20 +185,7 @@ window.gtag = gtag;
           </Providers>
         </ErrorBoundary>
 
-        {/* No service worker: a live-status site has no useful offline mode,
-            and caching risked stale verdicts. Clean up any old registration. */}
-        <Script id="sw-cleanup" strategy="afterInteractive">
-          {`
-            if ('serviceWorker' in navigator) {
-              navigator.serviceWorker.getRegistrations()
-                .then((rs) => rs.forEach((r) => r.unregister()))
-                .catch(() => {});
-              if (window.caches && caches.keys) {
-                caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {});
-              }
-            }
-          `}
-        </Script>
+        <ServiceWorkerClient />
       </body>
     </html>
   );

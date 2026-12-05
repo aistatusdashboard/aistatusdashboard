@@ -60,3 +60,14 @@ serviceAccountKey.json.env.production.local
 .tmp_logo_kit/
 /aistatusdashboard_logo_kit.zip
 .env*
+
+# Android (TWA) build outputs and keys - never commit
+*.aab
+*.apk
+*.idsig
+*.jks
+*.keystore
+.gradle
+android/build
+android/app/build
+local.properties

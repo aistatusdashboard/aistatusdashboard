@@ -1,93 +1,29 @@
 {
-  "name": "AI Status Dashboard",
+  "id": "/",
+  "name": "AI Status",
   "short_name": "AI Status",
-  "description": "Live status and uptime for the AI apps people use every day.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "orientation": "portrait-primary",
+  "description": "Is ChatGPT, Claude or Gemini down? The official status of 40+ AI apps in one place, read every 5 minutes.",
+  "start_url": "/?source=app",
   "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1021",
+  "theme_color": "#0B1021",
   "lang": "en",
-  "categories": ["productivity", "utilities"],
+  "dir": "ltr",
+  "categories": ["utilities", "productivity"],
   "icons": [
-    {
-      "src": "/icon-72x72.png",
-      "sizes": "72x72",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-128x128.png",
-      "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-144x144.png",
-      "sizes": "144x144",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-152x152.png",
-      "sizes": "152x152",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/monochrome-192.png", "sizes": "192x192", "type": "image/png", "purpose": "monochrome" },
+    { "src": "/icons/monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
   ],
   "shortcuts": [
-    {
-      "name": "View Status",
-      "short_name": "Status",
-      "description": "Check current AI service status",
-      "url": "/",
-      "icons": [
-        {
-          "src": "/icon-192x192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Notifications",
-      "short_name": "Alerts",
-      "description": "Manage notification settings",
-      "url": "/notifications",
-      "icons": [
-        {
-          "src": "/icon-192x192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    }
+    { "name": "Live status board", "short_name": "Status", "description": "Which AI apps are down right now", "url": "/?source=shortcut", "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Outage history", "short_name": "Outages", "description": "Recent incidents across AI apps", "url": "/incidents?source=shortcut", "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Reliability ranking", "short_name": "Ranking", "description": "Which AI is the most reliable", "url": "/reliability?source=shortcut", "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" }] }
   ],
-  "permissions": ["notifications"],
   "prefer_related_applications": false
 }

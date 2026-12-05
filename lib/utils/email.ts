@@ -64,6 +64,8 @@ export class EmailUtils {
             }
             await this.transporter.sendMail({
                 from: config.email.from,
+                // Replies go to the same public contact address the site prints.
+                replyTo: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@aistatusdashboard.com',
                 to,
                 subject,
                 html,
