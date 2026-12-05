@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1024px;height:500px;background:radial-gradient(900px 500px at 85% 0%,#12305a 0%,#0b1021 55%),#0b1021;color:#f1f5f9;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;padding:0 64px;gap:56px;overflow:hidden}
+.left{flex:1}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px;letter-spacing:-.01em;color:#cbd5e1}
+h1{font-size:62px;line-height:1.04;letter-spacing:-.03em;margin:22px 0 16px;font-weight:800}
+h1 span{background:linear-gradient(135deg,#2ce0ff,#6dffb5);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:23px;line-height:1.35;color:#94a3b8;margin:0;font-weight:500}
+.card{width:372px;background:#151b2e;border:1px solid #273049;border-radius:22px;padding:8px 20px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;font-size:20px;font-weight:700}
+.row+.row{border-top:1px solid #273049}
+.name{white-space:nowrap;display:flex;align-items:center;gap:12px;color:#e2e8f0}
+.sw{width:30px;height:30px;border-radius:9px;background:#273049}
+.pill{white-space:nowrap;font-size:15px;font-weight:700;padding:6px 12px;border-radius:999px}
+.up{background:rgba(109,255,181,.14);color:#6dffb5}.wob{background:rgba(250,204,21,.16);color:#facc15}.down{background:rgba(248,113,113,.16);color:#f87171}
+</style></head><body>
+<div class="left">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 256 256" fill="none"><defs><linearGradient id="g" x1="48" y1="56" x2="208" y2="208" gradientUnits="userSpaceOnUse"><stop stop-color="#2CE0FF"/><stop offset="1" stop-color="#6DFFB5"/></linearGradient></defs><circle cx="128" cy="128" r="88" stroke="url(#g)" stroke-width="16"/><polyline points="62 156, 98 156, 114 126, 136 182, 160 138, 194 138" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>AI Status</div>
+  <h1>Is your AI <span>down</span><br>right now?</h1>
+  <p>Official status of 40+ AI apps,<br>checked every 5 minutes.</p>
+</div>
+<div class="card">
+  <div class="row"><span class="name"><span class="sw"></span>Chat assistant</span><span class="pill up">Up</span></div>
+  <div class="row"><span class="name"><span class="sw"></span>Coding agent</span><span class="pill wob">Having issues</span></div>
+  <div class="row"><span class="name"><span class="sw"></span>Image generator</span><span class="pill up">Up</span></div>
+  <div class="row"><span class="name"><span class="sw"></span>Voice app</span><span class="pill down">Down</span></div>
+</div>
+</body></html>
