@@ -60,6 +60,10 @@
     {
       "name": "upload",
       "value": "78:9C:C2:06:27:BC:7E:78:16:F2:4F:F3:68:AB:98:5D:F8:B3:23:2A:DC:2B:4B:96:AD:BF:86:31:F3:8D:9A:4D"
+    },
+    {
+      "name": "play-app-signing",
+      "value": "0B:0B:B0:EE:1A:1F:1B:11:6E:E5:30:FC:57:76:5D:8C:17:C7:D0:0B:9E:C5:98:9F:D8:9A:7C:92:E1:BF:6E:77"
     }
   ],
   "additionalTrustedOrigins": [],
