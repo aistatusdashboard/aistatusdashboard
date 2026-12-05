@@ -22,7 +22,7 @@ import CasualHelpful from '@/app/components/casual/CasualHelpful';
 import ClientTimestamp from '@/app/components/ClientTimestamp';
 import { formatTimeAgo } from '@/lib/utils/time';
 import {
-  APP_LOGOS,
+  APP_LOGOS, FALLBACK_LOGO,
   VERDICT_COPY,
   VERDICT_TONE,
   shortName,
@@ -221,7 +221,7 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
         {/* The answer. */}
         <header className="pt-6 text-center space-y-4">
           <div className="flex items-center justify-center gap-3">
-            <Image src={APP_LOGOS[app.id] || '/logos/openai.svg'} alt="" width={32} height={32} priority className="rounded-lg" />
+            <Image src={APP_LOGOS[app.id] || FALLBACK_LOGO} alt="" width={32} height={32} priority className="rounded-lg" />
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400">
               Is {name} down?
             </p>

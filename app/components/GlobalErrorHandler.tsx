@@ -161,7 +161,16 @@ export default function GlobalErrorHandler() {
           url = args[0].toString();
         }
 
-        if (!shouldIgnoreMessage(url)) {
+        // Only our own requests, and only while online: a failed analytics ping
+        // or anything failing because the device is offline is not news to the
+        // visitor (the offline banner already says so).
+        let sameOrigin = false;
+        try {
+          sameOrigin = new URL(url, window.location.href).origin === window.location.origin;
+        } catch {
+          sameOrigin = false;
+        }
+        if (!shouldIgnoreMessage(url) && sameOrigin && navigator.onLine) {
           showToastOnce(
             `fetch:network:${url}`,
             'error',

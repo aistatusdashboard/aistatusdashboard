@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { APP_LOGOS, VERDICT_TONE, VERDICT_COPY, type VerdictKey } from '@/lib/ui/verdict';
+import { APP_LOGOS, FALLBACK_LOGO, VERDICT_TONE, VERDICT_COPY, type VerdictKey } from '@/lib/ui/verdict';
 
 export type BoardItem = {
   id: string;
@@ -92,7 +92,7 @@ export default function StatusBoard({
               className={`group rounded-2xl border bg-white/80 dark:bg-slate-900/70 p-4 flex items-center gap-4 transition hover:-translate-y-0.5 hover:shadow-lg ${tone.card}`}
             >
               <Image
-                src={APP_LOGOS[it.id] || '/logos/openai.svg'}
+                src={APP_LOGOS[it.id] || FALLBACK_LOGO}
                 alt=""
                 width={36}
                 height={36}

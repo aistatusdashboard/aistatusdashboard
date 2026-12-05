@@ -83,11 +83,16 @@ async function savedCopy(url) {
   if (!hit) return null;
   const savedAt = Number(hit.headers.get(SAVED_AT) || 0);
   const html = await hit.text();
-  const banner =
-    '<div role="status" style="position:sticky;top:0;z-index:2147483647;background:#7c2d12;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center">' +
-    'You are offline. This is a saved copy from ' + (savedAt ? ago(Date.now() - savedAt) + ' ago' : 'earlier') +
-    ' and may no longer be true.</div>';
-  const stamped = /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, (tag) => tag + banner) : banner + html;
+  // The banner is added by a small script after the page has started up, and
+  // put back if anything removes it: inserted as plain HTML it was thrown away
+  // when the app hydrated, leaving an old "up" with no warning at all.
+  const text = 'You are offline. This is a saved copy from ' + (savedAt ? ago(Date.now() - savedAt) + ' ago' : 'earlier') + ' and may no longer be true.';
+  const script =
+    '<script>(function(){var t=' + JSON.stringify(text) + ';function add(){if(document.getElementById("saved-copy-banner")||!document.body)return;' +
+    'var d=document.createElement("div");d.id="saved-copy-banner";d.setAttribute("role","status");d.textContent=t;' +
+    'd.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#7c2d12;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:12px 16px;text-align:center";' +
+    'document.body.appendChild(d)}add();document.addEventListener("DOMContentLoaded",add);setInterval(add,1000)})();</' + 'script>';
+  const stamped = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, script + '</head>') : script + html;
   return new Response(stamped, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 

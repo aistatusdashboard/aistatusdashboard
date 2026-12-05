@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getReliabilityRanking } from '@/lib/services/reliability';
-import { APP_LOGOS } from '@/lib/ui/verdict';
+import { APP_LOGOS, FALLBACK_LOGO } from '@/lib/ui/verdict';
 
 function uptimeTone(pct: number): string {
   if (pct >= 99.9) return 'text-emerald-600 dark:text-emerald-400';
@@ -28,7 +28,7 @@ function Row({
       className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-900/50"
     >
       <span className="w-6 shrink-0 text-sm tabular-nums text-slate-400">{rank}</span>
-      <Image src={APP_LOGOS[appId] || '/logos/openai.svg'} alt="" width={20} height={20} className="h-5 w-5 rounded" />
+      <Image src={APP_LOGOS[appId] || FALLBACK_LOGO} alt="" width={20} height={20} className="h-5 w-5 rounded" />
       <span className="flex-1 truncate text-sm font-medium text-slate-800 dark:text-slate-200">{name}</span>
       <span className={`text-sm font-semibold tabular-nums ${uptimeTone(uptimePct)}`}>{uptimePct.toFixed(2)}%</span>
       <span className="w-20 shrink-0 text-right text-xs text-slate-400">

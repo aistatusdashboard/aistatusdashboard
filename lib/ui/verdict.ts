@@ -116,6 +116,11 @@ export function shortName(appId: string, label: string): string {
   return names[appId] || label.replace(' Status', '');
 }
 
+// An app with no logo here gets FALLBACK_LOGO, a neutral mark. It used to fall
+// back to OpenAI's logo, which put OpenAI's brand next to Bedrock, HeyGen,
+// Synthesia, Cerebras, Comet and Muse.
+export const FALLBACK_LOGO = '/logos/generic.svg';
+
 export const APP_LOGOS: Record<string, string> = {
   chatgpt: '/logos/openai-chatgpt.png',
   claude: '/logos/claude.svg',
@@ -132,6 +137,11 @@ export const APP_LOGOS: Record<string, string> = {
   lovable: '/logos/lovable.svg',
   sora: '/logos/openai.svg',
   codex: '/logos/openai.svg',
+  dots: '/logos/openai.svg',
+  bedrock: '/logos/aws.svg',
+  cerebras: '/logos/cerebras.svg',
+  comet: '/logos/perplexity.svg',
+  muse: '/logos/meta.svg',
   'claude-code': '/logos/claude.svg',
   'claude-cowork': '/logos/claude.svg',
   midjourney: '/logos/midjourney.svg',

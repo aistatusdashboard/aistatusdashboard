@@ -5,7 +5,7 @@ import { getReliabilityRanking } from '@/lib/services/reliability';
 import { CATEGORIES } from '@/lib/ui/categories';
 import { OG_BASE } from '@/lib/ui/metadata';
 import { formatTimeAgo } from '@/lib/utils/time';
-import { APP_LOGOS } from '@/lib/ui/verdict';
+import { APP_LOGOS, FALLBACK_LOGO } from '@/lib/ui/verdict';
 
 export const revalidate = 1800;
 
@@ -123,7 +123,7 @@ export default async function ReliabilityPage() {
                   <td className="p-3">
                     <Link href={`/${row.appId}`} className="flex items-center gap-2.5 hover:underline">
                       <Image
-                        src={APP_LOGOS[row.appId] || '/logos/openai.svg'}
+                        src={APP_LOGOS[row.appId] || FALLBACK_LOGO}
                         alt=""
                         width={22}
                         height={22}

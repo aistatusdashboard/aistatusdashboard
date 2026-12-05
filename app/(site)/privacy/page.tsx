@@ -3,7 +3,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Privacy Policy',
   description:
-    'How AI Status handles your data: no account, nothing sold, analytics only with your consent, and how to delete what we hold.',
+    'How AI Status handles your data: no account, nothing sold, analytics cookies only with your consent, and how to delete what we hold.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -65,11 +65,13 @@ export default function PrivacyPage() {
             keys, and the apps you chose. It is not linked to a name or an email address.
           </p>
           <p>
-            <strong className={strong}>Analytics, only with consent.</strong> Google Analytics runs only if you accept
-            it in the cookie banner. It records pages viewed and actions such as turning notifications on, with a
-            device identifier and approximate location derived from your IP address. If you decline, no analytics is
-            sent from your browser. Separately, our server sends Google Analytics anonymous counts of events such as
-            &ldquo;an alert subscription was created&rdquo;, with a random ID that is not linked to you.
+            <strong className={strong}>Analytics.</strong> We use Google Analytics. If you accept it in the cookie
+            banner, it records pages viewed and actions such as turning notifications on, with a cookie-based device
+            identifier and an approximate location derived from your IP address. If you decline, or before you choose,
+            no analytics cookies are set and no identifier is stored, but Google Analytics still receives anonymous,
+            cookieless signals (that a page was viewed or an action happened, and the country it came from) that
+            cannot be tied to you or your device. Separately, our server sends Google Analytics anonymous counts of
+            events such as &ldquo;an alert subscription was created&rdquo;, with a random ID that is not linked to you.
           </p>
         </section>
 
@@ -88,7 +90,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li>Google Cloud and Firebase (hosting, database, request logs)</li>
             <li>Resend (sending alert and confirmation emails)</li>
-            <li>Google Analytics (only with your consent, plus the anonymous server counts described above)</li>
+            <li>Google Analytics (as described above)</li>
             <li>
               Your browser&apos;s push service, such as Google&apos;s Firebase Cloud Messaging for Chrome, Mozilla for
               Firefox or Apple for Safari (delivering notifications you turned on)
@@ -135,7 +137,7 @@ export default function PrivacyPage() {
           <h2 className={h2}>Cookies and your choices</h2>
           <p>
             Essential browser storage powers core features such as your dark-mode preference. Analytics cookies are set
-            only after you accept them. You can change your choice any time via the{' '}
+            only after you accept them; without them, only the anonymous signals described above are sent. You can change your choice any time via the{' '}
             <strong>Cookie preferences</strong> link in the footer.
           </p>
         </section>
