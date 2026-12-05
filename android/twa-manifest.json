@@ -1,0 +1,72 @@
+{
+  "packageId": "com.aistatusdashboard.app",
+  "host": "aistatusdashboard.com",
+  "name": "AI Status",
+  "launcherName": "AI Status",
+  "display": "standalone",
+  "themeColor": "#0B1021",
+  "themeColorDark": "#0B1021",
+  "navigationColor": "#0B1021",
+  "navigationColorDark": "#0B1021",
+  "navigationDividerColor": "#0B1021",
+  "navigationDividerColorDark": "#0B1021",
+  "backgroundColor": "#0B1021",
+  "enableNotifications": true,
+  "startUrl": "/?source=app",
+  "iconUrl": "https://aistatusdashboard.com/icon-512x512.png",
+  "maskableIconUrl": "https://aistatusdashboard.com/icons/maskable-512.png",
+  "monochromeIconUrl": "https://aistatusdashboard.com/icons/monochrome-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "/home/khali/aistatus-android-keys/upload.keystore",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Live status board",
+      "shortName": "Status",
+      "url": "https://aistatusdashboard.com/?source=shortcut",
+      "chosenIconUrl": "https://aistatusdashboard.com/icon-192x192.png"
+    },
+    {
+      "name": "Outage history",
+      "shortName": "Outages",
+      "url": "https://aistatusdashboard.com/incidents?source=shortcut",
+      "chosenIconUrl": "https://aistatusdashboard.com/icon-192x192.png"
+    },
+    {
+      "name": "Reliability ranking",
+      "shortName": "Ranking",
+      "url": "https://aistatusdashboard.com/reliability?source=shortcut",
+      "chosenIconUrl": "https://aistatusdashboard.com/icon-192x192.png"
+    }
+  ],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://aistatusdashboard.com/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://aistatusdashboard.com/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "name": "upload",
+      "value": "78:9C:C2:06:27:BC:7E:78:16:F2:4F:F3:68:AB:98:5D:F8:B3:23:2A:DC:2B:4B:96:AD:BF:86:31:F3:8D:9A:4D"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}
