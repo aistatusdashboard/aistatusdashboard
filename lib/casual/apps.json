@@ -555,6 +555,18 @@
       "webUrl": "https://notebooklm.google.com"
     },
     {
+      "id": "gemini-api",
+      "label": "Gemini API Status",
+      "providerId": "google-ai",
+      "providerDisplay": "Google Cloud",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://ai.google.dev"
+    },
+    {
       "id": "suno",
       "label": "Suno Status",
       "providerId": "suno",

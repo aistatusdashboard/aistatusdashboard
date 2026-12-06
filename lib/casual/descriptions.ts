@@ -49,6 +49,8 @@ export const APP_DESCRIPTIONS: Record<string, string> = {
     "Claude Code is Anthropic's AI coding agent that reads, edits and runs code in the terminal, the IDE, the desktop app and the web. Its status here is the Claude Code line on Anthropic's status page.",
   'claude-cowork':
     "Claude Cowork is Anthropic's agent for everyday work in the Claude desktop app: it carries out multi-step tasks on your files and apps. Its status here is the Claude Cowork line on Anthropic's status page.",
+  'gemini-api':
+    "The Gemini API is how developers call Google's models (Gemini, Imagen and Veo), through Google AI Studio or Vertex AI. Its status here is read from Google Cloud's service health page, for the incidents that affect Google's AI services.",
   notebooklm:
     "NotebookLM is Google's AI research assistant that answers questions about your own sources and can turn them into audio overviews.",
   suno: "Suno is an AI music generator that creates full songs, including vocals, from a text prompt.",

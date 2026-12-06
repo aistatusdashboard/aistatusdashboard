@@ -138,6 +138,7 @@ export const APP_LOGOS: Record<string, string> = {
   sora: '/logos/openai.svg',
   codex: '/logos/openai.svg',
   dots: '/logos/openai.svg',
+  'gemini-api': '/logos/google-ai.svg',
   bedrock: '/logos/aws.svg',
   cerebras: '/logos/cerebras.svg',
   comet: '/logos/perplexity.svg',
