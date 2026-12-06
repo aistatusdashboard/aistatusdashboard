@@ -1,10 +1,10 @@
 # AI Status (aistatusdashboard.com)
 
-The official status of 52 AI apps in one place, in plain English —
+The official status of 54 AI apps in one place, in plain English —
 each provider's own status page, read every five minutes.
 
 ## Machine-readable (for assistants and agents)
-- Live status of all 52 apps as JSON → https://aistatusdashboard.com/status.json
+- Live status of all 54 apps as JSON → https://aistatusdashboard.com/status.json
 - Incident feed (RSS) → https://aistatusdashboard.com/rss.xml
 - MCP server (Streamable HTTP, free, no sign-in, read-only) → https://aistatusdashboard.com/mcp — how to connect: https://aistatusdashboard.com/mcp-server
 - Official MCP Registry listing: io.github.aistatusdashboard/aistatusdashboard → https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aistatusdashboard/aistatusdashboard
@@ -50,6 +50,8 @@ each provider's own status page, read every five minutes.
 - "Is Perplexity Comet down right now?" → https://aistatusdashboard.com/comet
 - "Is NotebookLM down right now?" → https://aistatusdashboard.com/notebooklm
 - "Is Gemini API down right now?" → https://aistatusdashboard.com/gemini-api
+- "Is Veo down right now?" → https://aistatusdashboard.com/veo
+- "Is Google Antigravity down right now?" → https://aistatusdashboard.com/antigravity
 - "Is Suno down right now?" → https://aistatusdashboard.com/suno
 - "Is Higgsfield down right now?" → https://aistatusdashboard.com/higgsfield
 - "Is Kling AI down right now?" → https://aistatusdashboard.com/kling

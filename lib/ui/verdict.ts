@@ -112,6 +112,7 @@ export function shortName(appId: string, label: string): string {
     manus: 'Manus',
     minimax: 'MiniMax',
     'canva-ai': 'Canva AI',
+    antigravity: 'Antigravity',
   };
   return names[appId] || label.replace(' Status', '');
 }
@@ -139,6 +140,8 @@ export const APP_LOGOS: Record<string, string> = {
   codex: '/logos/openai.svg',
   dots: '/logos/openai.svg',
   'gemini-api': '/logos/google-ai.svg',
+  veo: '/logos/google-ai.svg',
+  antigravity: '/logos/google-ai.svg',
   groq: '/logos/groq.svg',
   huggingface: '/logos/huggingface.svg',
   replicate: '/logos/replicate.svg',

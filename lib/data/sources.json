@@ -501,6 +501,32 @@
       "metadata": {
         "expect": "200,403"
       }
+    },
+    {
+      "id": "google-cloud-veo",
+      "providerId": "veo",
+      "name": "Google Cloud Service Health (Vertex Veo API only)",
+      "baseUrl": "https://status.cloud.google.com",
+      "statusUrl": "https://status.cloud.google.com/incidents.json",
+      "platform": "google-cloud",
+      "pollIntervalSeconds": 300,
+      "metadata": {
+        "keywords": "veo",
+        "description": "Google Cloud Service Health (Vertex Veo API only)"
+      }
+    },
+    {
+      "id": "google-cloud-antigravity",
+      "providerId": "antigravity",
+      "name": "Google Cloud Service Health (Google Antigravity only)",
+      "baseUrl": "https://status.cloud.google.com",
+      "statusUrl": "https://status.cloud.google.com/incidents.json",
+      "platform": "google-cloud",
+      "pollIntervalSeconds": 300,
+      "metadata": {
+        "keywords": "antigravity",
+        "description": "Google Cloud Service Health (Google Antigravity only)"
+      }
     }
   ]
 }

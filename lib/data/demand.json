@@ -49,6 +49,8 @@
     "dreamina": 0.004,
     "chutes": 0.0015,
     "gemini-api": 0.0028,
+    "veo": 0.0123,
+    "antigravity": 0.0085,
     "huggingface": 0.0047,
     "groq": 0.0014,
     "cohere": 0.0008,

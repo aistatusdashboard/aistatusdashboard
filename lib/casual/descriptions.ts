@@ -58,6 +58,8 @@ export const APP_DESCRIPTIONS: Record<string, string> = {
   'azure-openai': "Azure OpenAI is Microsoft's service for running OpenAI's models on Azure. Its status here is read from Microsoft's Azure status feed, for the entries that mention OpenAI.",
   'stability-ai': "Stability AI makes the Stable Diffusion image models and other image, video and audio generators, used through its API and apps.",
   ai21: "AI21 Labs builds the Jamba language models for businesses, used through its API.",
+  veo: "Veo is Google's AI video generator, used in the Gemini app, in Flow and through the API. Its status here is the Vertex Veo API line on Google Cloud's service health page; Google publishes no separate status for Veo inside its consumer apps.",
+  antigravity: "Google Antigravity is Google's AI coding environment, where agents plan, write and test code. Its status here is the Google Antigravity line on Google Cloud's service health page.",
   notebooklm:
     "NotebookLM is Google's AI research assistant that answers questions about your own sources and can turn them into audio overviews.",
   suno: "Suno is an AI music generator that creates full songs, including vocals, from a text prompt.",

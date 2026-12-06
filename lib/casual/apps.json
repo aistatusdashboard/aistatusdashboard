@@ -567,6 +567,30 @@
       "webUrl": "https://ai.google.dev"
     },
     {
+      "id": "veo",
+      "label": "Veo Status",
+      "providerId": "veo",
+      "providerDisplay": "Google",
+      "surfaces": [
+        "video"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://deepmind.google/models/veo/"
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity Status",
+      "providerId": "antigravity",
+      "providerDisplay": "Google",
+      "surfaces": [
+        "text",
+        "tools",
+        "login"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://antigravity.google"
+    },
+    {
       "id": "suno",
       "label": "Suno Status",
       "providerId": "suno",

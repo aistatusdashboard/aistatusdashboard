@@ -10,7 +10,7 @@ export const CATEGORIES: Record<string, { label: string; noun: string; appIds: s
   'ai-coding-assistant': {
     label: 'AI coding assistant',
     noun: 'AI coding assistants',
-    appIds: ['copilot', 'cursor', 'windsurf', 'v0', 'lovable', 'replit', 'codex', 'claude-code'],
+    appIds: ['copilot', 'cursor', 'windsurf', 'v0', 'lovable', 'replit', 'codex', 'claude-code', 'antigravity'],
   },
   'ai-image-generator': {
     label: 'AI image generator',
@@ -20,7 +20,7 @@ export const CATEGORIES: Record<string, { label: string; noun: string; appIds: s
   'ai-video-generator': {
     label: 'AI video generator',
     noun: 'AI video generators',
-    appIds: ['sora', 'runway', 'minimax', 'heygen', 'synthesia', 'kling', 'higgsfield'],
+    appIds: ['sora', 'runway', 'minimax', 'heygen', 'synthesia', 'kling', 'higgsfield', 'veo'],
   },
   'ai-writing-assistant': {
     label: 'AI writing assistant',
