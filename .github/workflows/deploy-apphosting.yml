@@ -113,6 +113,16 @@ jobs:
                 \"https://aistatusdashboard.com/embed\",
                 \"https://aistatusdashboard.com/blog\",
                 \"https://aistatusdashboard.com/claude-code\",
+                \"https://aistatusdashboard.com/gemini-api\",
+                \"https://aistatusdashboard.com/groq\",
+                \"https://aistatusdashboard.com/huggingface\",
+                \"https://aistatusdashboard.com/replicate\",
+                \"https://aistatusdashboard.com/cohere\",
+                \"https://aistatusdashboard.com/azure-openai\",
+                \"https://aistatusdashboard.com/stability-ai\",
+                \"https://aistatusdashboard.com/ai21\",
+                \"https://aistatusdashboard.com/veo\",
+                \"https://aistatusdashboard.com/antigravity\",
                 \"https://aistatusdashboard.com/claude-cowork\"
               ]
             }"

@@ -41,13 +41,24 @@ type AppParams = { appId: string };
 // Unknown slugs (scanner bots, old links) 404 through notFound() below.
 export const dynamic = 'force-dynamic';
 
+const STATUS_FIRST_TITLES = new Set(['azure-openai', 'gemini-api', 'replicate', 'groq', 'cohere']);
+
 export async function generateMetadata({ params }: { params: Promise<AppParams> }): Promise<Metadata> {
   const { appId } = await params;
   const app = getCasualApp(appId);
   if (!app) return { title: 'Status' };
   const name = shortName(app.id, app.label);
-  const title = `Is ${name} down? Live status & uptime`;
-  const description = `Is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, plus ${name}'s 30-day uptime and outage history.`;
+  // Most pages are found by "is X down". These are found by "X status":
+  // Search Console, Aug 2025 - Dec 2026, impressions for "status" queries
+  // against "down" queries - Azure OpenAI 122 v 2, Gemini API 85 v 9, Replicate
+  // 51 v 3, Groq 46 v 9, Cohere 29 v 0 (earned by their old /provider/ pages).
+  // Their title leads with the term people use; everyone else keeps the
+  // original wording, which is what the working pages rank on.
+  const statusFirst = STATUS_FIRST_TITLES.has(app.id);
+  const title = statusFirst ? `${name} status: is it down? Live uptime` : `Is ${name} down? Live status & uptime`;
+  const description = statusFirst
+    ? `${name} status page: is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, with ${name}'s 30-day uptime and outage history.`
+    : `Is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, plus ${name}'s 30-day uptime and outage history.`;
   return {
     title,
     description,
