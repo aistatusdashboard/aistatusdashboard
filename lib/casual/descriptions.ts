@@ -51,6 +51,13 @@ export const APP_DESCRIPTIONS: Record<string, string> = {
     "Claude Cowork is Anthropic's agent for everyday work in the Claude desktop app: it carries out multi-step tasks on your files and apps. Its status here is the Claude Cowork line on Anthropic's status page.",
   'gemini-api':
     "The Gemini API is how developers call Google's models (Gemini, Imagen and Veo), through Google AI Studio or Vertex AI. Its status here is read from Google Cloud's service health page, for the incidents that affect Google's AI services.",
+  groq: "Groq runs open AI models on its own chips for very fast responses, used by developers through its API and by people through its chat app. Not to be confused with Grok, xAI's assistant.",
+  huggingface: "Hugging Face is the hub where AI models, datasets and demo apps (Spaces) are published and run.",
+  replicate: "Replicate lets developers run AI models, for images, video, audio and text, through an API without managing servers.",
+  cohere: "Cohere builds AI models for businesses: text generation, search and embeddings, used through its API.",
+  'azure-openai': "Azure OpenAI is Microsoft's service for running OpenAI's models on Azure. Its status here is read from Microsoft's Azure status feed, for the entries that mention OpenAI.",
+  'stability-ai': "Stability AI makes the Stable Diffusion image models and other image, video and audio generators, used through its API and apps.",
+  ai21: "AI21 Labs builds the Jamba language models for businesses, used through its API.",
   notebooklm:
     "NotebookLM is Google's AI research assistant that answers questions about your own sources and can turn them into audio overviews.",
   suno: "Suno is an AI music generator that creates full songs, including vocals, from a text prompt.",

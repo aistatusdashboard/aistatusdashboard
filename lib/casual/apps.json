@@ -657,6 +657,90 @@
       ],
       "defaultRegion": "global",
       "webUrl": "https://chutes.ai"
+    },
+    {
+      "id": "groq",
+      "label": "Groq Status",
+      "providerId": "groq",
+      "providerDisplay": "Groq",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://groq.com"
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face Status",
+      "providerId": "huggingface",
+      "providerDisplay": "Hugging Face",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://huggingface.co"
+    },
+    {
+      "id": "replicate",
+      "label": "Replicate Status",
+      "providerId": "replicate",
+      "providerDisplay": "Replicate",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://replicate.com"
+    },
+    {
+      "id": "cohere",
+      "label": "Cohere Status",
+      "providerId": "cohere",
+      "providerDisplay": "Cohere",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://cohere.com"
+    },
+    {
+      "id": "azure-openai",
+      "label": "Azure OpenAI Status",
+      "providerId": "azure",
+      "providerDisplay": "Microsoft Azure",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://azure.microsoft.com/products/ai-services/openai-service"
+    },
+    {
+      "id": "stability-ai",
+      "label": "Stability AI Status",
+      "providerId": "stability",
+      "providerDisplay": "Stability AI",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://stability.ai"
+    },
+    {
+      "id": "ai21",
+      "label": "AI21 Status",
+      "providerId": "ai21",
+      "providerDisplay": "AI21 Labs",
+      "surfaces": [
+        "text",
+        "tools"
+      ],
+      "defaultRegion": "global",
+      "webUrl": "https://www.ai21.com"
     }
   ]
 }

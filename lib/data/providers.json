@@ -56,7 +56,7 @@
     {
       "id": "google-ai",
       "name": "Google Gemini / AI Studio",
-      "displayName": "Gemini (Google)",
+      "displayName": "Gemini API (Google)",
       "aliases": [
         "gemini",
         "google",

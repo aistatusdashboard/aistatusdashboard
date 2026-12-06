@@ -1,10 +1,10 @@
 # AI Status (aistatusdashboard.com)
 
-The official status of 45 AI apps in one place, in plain English —
+The official status of 52 AI apps in one place, in plain English —
 each provider's own status page, read every five minutes.
 
 ## Machine-readable (for assistants and agents)
-- Live status of all 45 apps as JSON → https://aistatusdashboard.com/status.json
+- Live status of all 52 apps as JSON → https://aistatusdashboard.com/status.json
 - Incident feed (RSS) → https://aistatusdashboard.com/rss.xml
 - MCP server (Streamable HTTP, free, no sign-in, read-only) → https://aistatusdashboard.com/mcp — how to connect: https://aistatusdashboard.com/mcp-server
 - Official MCP Registry listing: io.github.aistatusdashboard/aistatusdashboard → https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aistatusdashboard/aistatusdashboard
@@ -49,7 +49,7 @@ each provider's own status page, read every five minutes.
 - "Is Claude Cowork down right now?" → https://aistatusdashboard.com/claude-cowork
 - "Is Perplexity Comet down right now?" → https://aistatusdashboard.com/comet
 - "Is NotebookLM down right now?" → https://aistatusdashboard.com/notebooklm
-- "Is the Gemini API down right now?" → https://aistatusdashboard.com/gemini-api
+- "Is Gemini API down right now?" → https://aistatusdashboard.com/gemini-api
 - "Is Suno down right now?" → https://aistatusdashboard.com/suno
 - "Is Higgsfield down right now?" → https://aistatusdashboard.com/higgsfield
 - "Is Kling AI down right now?" → https://aistatusdashboard.com/kling
@@ -57,6 +57,13 @@ each provider's own status page, read every five minutes.
 - "Is Genspark down right now?" → https://aistatusdashboard.com/genspark
 - "Is Dreamina down right now?" → https://aistatusdashboard.com/dreamina
 - "Is Chutes down right now?" → https://aistatusdashboard.com/chutes
+- "Is Groq down right now?" → https://aistatusdashboard.com/groq
+- "Is Hugging Face down right now?" → https://aistatusdashboard.com/huggingface
+- "Is Replicate down right now?" → https://aistatusdashboard.com/replicate
+- "Is Cohere down right now?" → https://aistatusdashboard.com/cohere
+- "Is Azure OpenAI down right now?" → https://aistatusdashboard.com/azure-openai
+- "Is Stability AI down right now?" → https://aistatusdashboard.com/stability-ai
+- "Is AI21 down right now?" → https://aistatusdashboard.com/ai21
 - "Which AI is the most reliable?" (30-day uptime ranking) → https://aistatusdashboard.com/reliability
 - Recent AI outages and their timelines → https://aistatusdashboard.com/incidents
 
