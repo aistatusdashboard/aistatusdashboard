@@ -926,10 +926,20 @@ export class SourceIngestionService {
       : source.providerId === 'google-ai'
         ? GOOGLE_AI_KEYWORDS
         : undefined;
+    const feedIncidentCount = incidents.length;
     if (keywords) {
       incidents = filterGoogleCloudIncidentsForAi(incidents, keywords);
     }
-    const status = computeProviderStatus([], incidents, []);
+    let status: NormalizedSeverity = computeProviderStatus([], incidents, []);
+    // A product with no incident in the feed at all (Veo, Antigravity) came out
+    // as "unknown", the answer for a feed we could not read. Here the feed was
+    // read, it lists other products' incidents, and Google's product catalog
+    // names this product - so Google is reporting nothing wrong with it.
+    if (status === 'unknown' && keywords && feedIncidentCount > 0) {
+      const titles = [...catalog.values()].map((title) => String(title).toLowerCase());
+      const listed = keywords.some((keyword) => titles.some((title) => title.includes(keyword.toLowerCase())));
+      if (listed) status = 'operational';
+    }
 
     return {
       providerId: source.providerId,
