@@ -156,10 +156,14 @@
     {
       "id": "replicate-statuspage",
       "providerId": "replicate",
-      "name": "Replicate Statuspage",
-      "baseUrl": "https://status.replicate.com",
+      "name": "Cloudflare Status (Replicate only)",
+      "baseUrl": "https://www.cloudflarestatus.com",
       "platform": "statuspage",
-      "pollIntervalSeconds": 90
+      "pollIntervalSeconds": 300,
+      "metadata": {
+        "components": "Replicate",
+        "description": "Cloudflare's status page (Replicate line only)"
+      }
     },
     {
       "id": "xai-instatus",

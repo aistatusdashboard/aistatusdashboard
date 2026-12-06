@@ -1,3 +1,4 @@
+import { narrowToComponents } from '@/lib/utils/narrow-components';
 import sourcesConfig from '@/lib/data/sources.json';
 import appsConfig from '@/lib/casual/apps.json';
 import { getDb } from '@/lib/db/firestore';
@@ -653,7 +654,8 @@ export class SourceIngestionService {
       return true;
     }
 
-    await storeNormalized(summary);
+    const only = String(source.metadata?.components || '').split(',').map((name) => name.trim()).filter(Boolean);
+    await storeNormalized(only.length ? { ...narrowToComponents(summary, only), description: source.metadata?.description || summary.description } : summary);
     return true;
   }
 

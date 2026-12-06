@@ -265,8 +265,8 @@
         "replicate api"
       ],
       "category": "Deployment",
-      "statusUrl": "https://status.replicate.com/api/v2/status.json",
-      "statusPageUrl": "https://status.replicate.com",
+      "statusUrl": "https://www.cloudflarestatus.com/api/v2/status.json",
+      "statusPageUrl": "https://www.cloudflarestatus.com",
       "format": "statuspage",
       "enabled": false
     },
