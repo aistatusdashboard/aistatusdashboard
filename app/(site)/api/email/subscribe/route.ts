@@ -1,3 +1,4 @@
+import { drainEmailQueue } from '@/lib/services/email-queue';
 import { NextRequest, NextResponse } from 'next/server';
 import { subscriptionService } from '@/lib/services/subscriptions';
 
@@ -50,6 +51,15 @@ export async function POST(request: NextRequest) {
 
     const siteUrl = getRequestOrigin(request);
     const result = await subscriptionService.subscribe(trimmed, providers, { siteUrl });
+    // Send the confirmation email now. It used to wait for the next 5-minute
+    // cron (median 2.4 minutes, up to 5): people sign up during an outage, and
+    // a confirmation that arrives after they have left is never clicked.
+    if (result.success) {
+      await Promise.race([
+        drainEmailQueue().catch(() => null),
+        new Promise((resolve) => setTimeout(resolve, 8000)),
+      ]);
+    }
     return NextResponse.json(result, { status: result.success ? 200 : 400 });
   } catch (e) {
     return NextResponse.json({ error: 'Internal Error' }, { status: 500 });

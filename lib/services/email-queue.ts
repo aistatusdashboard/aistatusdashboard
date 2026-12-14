@@ -29,6 +29,20 @@ export async function drainEmailQueue(): Promise<EmailQueueResult> {
   }
 
   const db = getDb();
+
+  // An email claimed by a run that then died would sit in "sending" for good.
+  // Anything claimed more than ten minutes ago goes back to pending.
+  try {
+    const stuck = await db.collection('emailQueue').where('status', '==', 'sending').limit(20).get();
+    await Promise.all(
+      stuck.docs
+        .filter((doc) => Date.now() - (doc.data().claimedAt?.toDate?.()?.getTime?.() || 0) > 10 * 60 * 1000)
+        .map((doc) => doc.ref.update({ status: 'pending', updatedAt: new Date() }))
+    );
+  } catch {
+    /* best effort */
+  }
+
   const snapshot = await db
     .collection('emailQueue')
     .where('status', '==', 'pending')
@@ -41,6 +55,19 @@ export async function drainEmailQueue(): Promise<EmailQueueResult> {
 
   const results = await Promise.allSettled(
     snapshot.docs.map(async (doc) => {
+      // Claim the email first. The queue is drained by the 5-minute cron and,
+      // since confirmation emails are sent the moment someone signs up, by the
+      // signup request too; without a claim two runs could send the same email.
+      const claimed = await db
+        .runTransaction(async (tx) => {
+          const fresh = await tx.get(doc.ref);
+          if (!fresh.exists || fresh.data()?.status !== 'pending') return false;
+          tx.update(doc.ref, { status: 'sending', claimedAt: new Date() });
+          return true;
+        })
+        .catch(() => false);
+      if (!claimed) return false;
+
       const data = doc.data();
       const attempts = typeof data.attempts === 'number' ? data.attempts : 0;
 
