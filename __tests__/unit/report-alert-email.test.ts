@@ -21,3 +21,14 @@ describe('alerts for an app with no status page', () => {
     expect(renderEmailTemplate('status_change', { ...base, providerName: 'ChatGPT (OpenAI)', currentStatus: 'degraded' })!.subject).toBe('ChatGPT (OpenAI) is having issues');
   });
 });
+
+describe('the one-off re-confirmation email', () => {
+  const mail = renderEmailTemplate('reconfirm', { link: 'https://aistatusdashboard.com/api/email/confirm?token=abc123' })!;
+  it('carries the approved wording and the exact link, in both parts', () => {
+    expect(mail.subject).toBe('Incident report: your alert confirmation was never delivered');
+    expect(mail.text).toContain('https://aistatusdashboard.com/api/email/confirm?token=abc123');
+    expect(mail.html).toContain('href="https://aistatusdashboard.com/api/email/confirm?token=abc123"');
+    expect(mail.html).toContain('Turn on my alerts');
+    expect(mail.text).toContain('We will delete your address in 7 days and not contact you again.');
+  });
+});

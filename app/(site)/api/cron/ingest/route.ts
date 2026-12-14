@@ -1,6 +1,7 @@
 import { loadProviderStatusDocs } from '@/lib/services/provider-status-docs';
 import { runAlertCycle } from '@/lib/services/alert-cycle';
 import { drainEmailQueue } from '@/lib/services/email-queue';
+import { subscriptionService } from '@/lib/services/subscriptions';
 import { recordStripCycle } from '@/lib/services/status-strip';
 import { NextRequest, NextResponse } from 'next/server';
 import { sourceIngestionService } from '@/lib/services/source-ingestion';
@@ -51,6 +52,7 @@ export async function GET(request: NextRequest) {
     await recordStripCycle(docs);
     // Decide alerts from the same reading, then send whatever was queued.
     const alerts = await runAlertCycle(docs);
+    await subscriptionService.purgeLapsedReconfirmations();
     const emails = await drainEmailQueue().catch((error) => {
       log('error', 'Email queue drain failed', { error });
       return null;

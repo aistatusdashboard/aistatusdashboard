@@ -1,4 +1,4 @@
-export type EmailTemplateId = 'confirmation' | 'status_change';
+export type EmailTemplateId = 'confirmation' | 'status_change' | 'reconfirm';
 
 function escapeHtml(input: string): string {
   return input
@@ -69,6 +69,55 @@ export function renderEmailTemplate(
       ``,
       `Didn't sign up? Ignore this and nothing happens. The link works for 7 days.`,
       `— ${siteUrl}`,
+    ].join('\n');
+    return { subject, html, text };
+  }
+
+  // Sent once (2026-12-14) to people whose signup never got a working
+  // confirmation: those from June, before email worked, and those whose link
+  // expired while confirmations were slow. Wording approved by the owner.
+  if (template === 'reconfirm') {
+    const link = typeof data.link === 'string' ? data.link : `${siteUrl}/`;
+    const safeLink = escapeHtml(link);
+    const subject = 'Incident report: your alert confirmation was never delivered';
+    const row = (label: string, value: string) =>
+      `<p style="margin:0 0 12px;font-size:15px;color:#374151;"><strong style="color:#111;">${label}</strong> ${value}</p>`;
+    const html = shell(
+      subject,
+      `${row('Status:', 'Resolved')}
+      ${row('Affected:', 'Your signup for AI outage alerts')}
+      ${row('What happened:', 'You signed up for outage alerts on AI Status. The confirmation email either never reached you or its link expired before you could use it, so your alerts were never switched on.')}
+      ${row('Cause:', 'A fault on our side. Confirmation emails were delayed or not sent.')}
+      ${row('Fix:', 'Confirmations now go out within a second of signing up.')}
+      ${row('What you can do:', 'If you still want the alerts, confirm here:')}
+      <p style="margin:6px 0 20px;">
+        <a href="${safeLink}" style="display:inline-block;background:#111827;color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:10px;">
+          Turn on my alerts
+        </a>
+      </p>
+      <p style="margin:0 0 14px;font-size:15px;color:#374151;">
+        If you no longer want them, do nothing. We will delete your address in 7 days and not contact you again.
+      </p>
+      <p style="margin:0;font-size:15px;color:#374151;">AI Status<br /><a href="${safeSiteUrl}" style="color:#374151;">${safeSiteUrl.replace(/^https?:\/\//, '')}</a></p>`,
+      `If the button doesn't work, paste this into your browser:<br />${safeLink}`
+    );
+    const text = [
+      'Status: Resolved',
+      'Affected: Your signup for AI outage alerts',
+      '',
+      'What happened: You signed up for outage alerts on AI Status. The confirmation email either never reached you or its link expired before you could use it, so your alerts were never switched on.',
+      '',
+      'Cause: A fault on our side. Confirmation emails were delayed or not sent.',
+      '',
+      'Fix: Confirmations now go out within a second of signing up.',
+      '',
+      'What you can do: If you still want the alerts, confirm here:',
+      link,
+      '',
+      'If you no longer want them, do nothing. We will delete your address in 7 days and not contact you again.',
+      '',
+      'AI Status',
+      siteUrl.replace(/^https?:\/\//, ''),
     ].join('\n');
     return { subject, html, text };
   }

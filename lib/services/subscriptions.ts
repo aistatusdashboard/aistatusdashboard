@@ -1,3 +1,4 @@
+import { FieldValue } from 'firebase-admin/firestore';
 import { getDb } from '@/lib/db/firestore';
 import { log } from '@/lib/utils/logger';
 import { appNameForProvider } from '@/lib/casual/app-lookup';
@@ -184,6 +185,29 @@ export class SubscriptionService {
         } catch (e) {
             log('error', 'Unsubscribe failed', { error: e });
             return { success: false, message: 'Failed to unsubscribe' };
+        }
+    }
+
+    /** Deletes signups we promised to delete: a re-confirmation was sent with
+     *  "we will delete your address in 7 days" and it was never confirmed. */
+    async purgeLapsedReconfirmations(now: Date = new Date()): Promise<number> {
+        try {
+            const db = getDb();
+            const snapshot = await db.collection(this.COLLECTION).where('purgeAt', '<=', now).limit(50).get();
+            let deleted = 0;
+            for (const doc of snapshot.docs) {
+                if (doc.data().confirmed === true) {
+                    await doc.ref.update({ purgeAt: FieldValue.delete() });
+                } else {
+                    await doc.ref.delete();
+                    deleted++;
+                }
+            }
+            if (deleted) log('info', 'Deleted unconfirmed signups after the promised 7 days', { deleted });
+            return deleted;
+        } catch (e) {
+            log('warn', 'Purge of lapsed re-confirmations failed', { error: e });
+            return 0;
         }
     }
 
