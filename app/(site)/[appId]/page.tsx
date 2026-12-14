@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getCasualApp, getCasualStatus, listCasualApps, listUpAlternatives } from '@/lib/services/casual';
+import { providerIsEndpointOnly, getCasualApp, getCasualStatus, listCasualApps, listUpAlternatives } from '@/lib/services/casual';
 import { getAppReliability } from '@/lib/services/reliability';
 import { getStatusStrip } from '@/lib/services/status-strip';
 import { incidentAppliesToApp } from '@/lib/services/app-scope';
@@ -58,7 +58,9 @@ export async function generateMetadata({ params }: { params: Promise<AppParams> 
   const title = statusFirst ? `${name} status: is it down? Live uptime` : `Is ${name} down? Live status & uptime`;
   const description = statusFirst
     ? `${name} status page: is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, with ${name}'s 30-day uptime and outage history.`
-    : `Is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, plus ${name}'s 30-day uptime and outage history.`;
+    : providerIsEndpointOnly(app.providerId)
+      ? `Is ${name} down right now? ${app.providerDisplay} publishes no status page, so we check ${name}'s servers every few minutes and count reports from other users. Plus ${name}'s 30-day history.`
+      : `Is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, plus ${name}'s 30-day uptime and outage history.`;
   return {
     title,
     description,
@@ -131,7 +133,11 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
   const key = verdictKey(status.overall_status);
   const tone = VERDICT_TONE[key];
   const page = status.official_page;
-  const sourceKind = page.url && /status|health|api/i.test(page.url) && !/\/status|status\./i.test(page.url) ? 'public endpoint' : 'status page';
+  // No status page: all we read is whether the provider's servers answer.
+  // Nothing on the page may then say the provider "reports" anything.
+  const endpointOnly = page.kind === 'endpoint';
+  const sourceKind = endpointOnly ? 'public endpoint' : 'status page';
+  const byReports = endpointOnly && key === 'wobbly';
 
   const answer =
     key === 'down'
@@ -173,13 +179,15 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
   const faqs: Array<{ q: string; a: string }> = [
     {
       q: `Is ${name} down right now?`,
-      a: `${answer} ${status.headline} This is ${provider}'s own reported status, read every five minutes.`,
+      a: endpointOnly
+        ? `${answer} ${status.headline} ${provider} publishes no status page for ${name}, so this is based on whether its servers answer (checked every few minutes) and on reports from people on this page.`
+        : `${answer} ${status.headline} This is ${provider}'s own reported status, read every five minutes.`,
     },
     {
       q: `Why is ${name} not working for me?`,
       a:
         key === 'up'
-          ? `${provider} reports ${name} as operational right now, so a problem is likely on your side: try refreshing, logging out and back in, disabling VPNs or browser extensions, or switching networks. If others start reporting the same issue, this page will say so.`
+          ? `${endpointOnly ? `${name}'s servers are answering and few people are reporting problems` : `${provider} reports ${name} as operational`} right now, so a problem is likely on your side: try refreshing, logging out and back in, disabling VPNs or browser extensions, or switching networks. If others start reporting the same issue, this page will say so.`
           : `${name} is currently having service-side problems, so it is probably not you. ${status.symptoms.slice(0, 2).join('. ')}.`,
     },
     {
@@ -198,7 +206,7 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
       q: `Does ${name} have an official status page?`,
       a: statusPageHost
         ? `Yes — ${provider} publishes an official status page at ${statusPageHost}; this page mirrors it.`
-        : `${provider} does not publish a status page; this page reads ${provider}'s public ${sourceKind} instead.`,
+        : `No. ${provider} does not publish a status page for ${name}. This page checks whether ${name}'s servers answer and counts reports from people who visit it.`,
     },
     {
       q: `How reliable is ${name}?`,
@@ -297,12 +305,13 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
         {/* What the provider says, and when we read it. */}
         <section className="surface-card p-5 space-y-3">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-            {page.exists ? `${app.providerDisplay}'s ${sourceKind}` : 'No official status'}
+            {page.exists ? (endpointOnly ? 'No official status page' : `${app.providerDisplay}'s ${sourceKind}`) : 'No official status'}
           </p>
           {page.exists ? (
             <p className="text-sm text-slate-700 dark:text-slate-200">
-              {page.read_at ? `Read ${formatTimeAgo(page.read_at)}` : 'Not read yet'}
-              {page.says ? ` — ${page.says}` : ''}
+              {endpointOnly
+                ? `${app.providerDisplay} publishes no status page for ${name}. We check that its servers answer${page.read_at ? ` (last checked ${formatTimeAgo(page.read_at)})` : ''}; they ${page.status === 'operational' ? 'do' : 'do not, or we could not tell'}.`
+                : `${page.read_at ? `Read ${formatTimeAgo(page.read_at)}` : 'Not read yet'}${page.says ? ` — ${page.says}` : ''}`}
               {page.url && (
                 <>
                   {' '}
@@ -322,12 +331,16 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
             {/* Rendered in the viewer's own timezone on the client; the server
                 falls back to UTC so crawlers still get an absolute time. */}
             <ClientTimestamp date={new Date(status.updated_at)} format="datetime" />
-            , {app.providerDisplay} reports {name} as{' '}
-            {key === 'up' ? 'operational' : key === 'wobbly' ? 'having issues' : key === 'down' ? 'experiencing an outage' : 'unknown'}.
+            ,{' '}
+            {endpointOnly
+              ? byReports
+                ? `many people here are reporting problems with ${name}; ${app.providerDisplay} has not confirmed anything.`
+                : `${name}'s servers ${key === 'up' ? 'are answering and few people are reporting problems' : key === 'down' ? 'are not answering' : 'could not be checked'}.`
+              : `${app.providerDisplay} reports ${name} as ${key === 'up' ? 'operational' : key === 'wobbly' ? 'having issues' : key === 'down' ? 'experiencing an outage' : 'unknown'}.`}
           </p>
         </section>
 
-        <StatusStrip days={strip} name={name} provider={app.providerDisplay} />
+        <StatusStrip days={strip} name={name} provider={app.providerDisplay} endpointOnly={endpointOnly} />
 
         {/* Is it just me? */}
         <section className="surface-card-strong p-6 space-y-4">
@@ -557,8 +570,9 @@ export default async function AppStatusPage({ params }: { params: Promise<AppPar
             </summary>
             <div className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
               <p>
-                This verdict is {app.providerDisplay}&apos;s own reported status, read every five
-                minutes. Reports from people on this page are shown alongside it, never mixed into it.
+                {endpointOnly
+                  ? `${app.providerDisplay} publishes no status page for ${name}. This verdict is whether ${name}'s servers answer, checked every few minutes; when many people on this page report problems at once, it changes to "having issues".`
+                  : `This verdict is ${app.providerDisplay}'s own reported status, read every five minutes. Reports from people on this page are shown alongside it, never mixed into it.`}
               </p>
               {status.evidence.length > 0 && (
                 <ul className="list-disc list-inside">

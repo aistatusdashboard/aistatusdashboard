@@ -82,6 +82,17 @@ export function officialSignal(status: string | undefined): ExperienceSignal {
 }
 
 // Providers whose page we read. A provider with no source publishes nothing.
+/** True when all we have for a provider is a reachability check: it publishes
+ *  no status page (Muse, Character.AI, Dreamina...). */
+const REPORT_SURGE_MIN = 10;
+
+export function providerIsEndpointOnly(providerId: string): boolean {
+  const sources = ((sourcesConfig as { sources: Array<{ providerId: string; platform?: string }> }).sources || []).filter(
+    (source) => source.providerId === providerId
+  );
+  return sources.length > 0 && sources.every((source) => source.platform === 'endpoint');
+}
+
 function providerHasOfficialFeed(providerId: string): boolean {
   const sources = (sourcesConfig as { sources: Array<{ providerId: string }> }).sources || [];
   return sources.some((source) => source.providerId === providerId);
@@ -376,7 +387,7 @@ export async function getCasualStatus(options: { appId: string }): Promise<Exper
       });
     }
 
-    const overallStatus: ExperienceSignal = surfaceStatuses.some((s) => s.status === 'down')
+    let overallStatus: ExperienceSignal = surfaceStatuses.some((s) => s.status === 'down')
       ? 'down'
       : surfaceStatuses.some((s) => s.status === 'degraded')
         ? 'degraded'
@@ -395,13 +406,33 @@ export async function getCasualStatus(options: { appId: string }): Promise<Exper
 
     const reportSummary = await getReportSummary(app.id, surfaceStatuses.map((s) => s.id));
 
+    // A provider with no status page never tells anyone it is broken; all we
+    // read is that its servers answer, which they do through most outages
+    // (2026-12-14: Muse answered normally while 293 people reported it broken
+    // in six hours, and this page said "No - Muse is up"). For those apps only,
+    // a surge of reports from visitors is the one signal there is, so it moves
+    // the verdict to "having issues" - never to "down", and never for an app
+    // whose provider publishes a status page (6f72bd4: we do not second-guess
+    // a provider's own banner).
+    const endpointOnly = providerIsEndpointOnly(app.providerId);
+    // Ten reports in ten minutes, after the spam and duplicate filtering, so a
+    // handful of clicks cannot change what the page says.
+    const reportSurge =
+      endpointOnly && overallStatus === 'operational' && reportSummary.likely_global && reportSummary.reports >= REPORT_SURGE_MIN;
+    if (reportSurge) overallStatus = 'degraded';
+    const surgeName = app.label.replace(/\s+status$/i, '').trim();
+
     return {
       app_id: app.id,
       app_name: app.label,
       provider_id: app.providerId,
       overall_status: overallStatus,
-      headline: worstSurface?.headline || translationRules.defaults.headline,
-      symptoms: worstSurface?.symptoms || translationRules.defaults.symptoms,
+      headline: reportSurge
+        ? `${reportSummary.reports} people reported problems with ${surgeName} here in the last ${reportSummary.window_minutes} minutes. ${app.providerDisplay} publishes no status page, and its servers are answering.`
+        : worstSurface?.headline || translationRules.defaults.headline,
+      symptoms: reportSurge
+        ? ['Many people are reporting problems right now', `${app.providerDisplay} has not confirmed anything`]
+        : worstSurface?.symptoms || translationRules.defaults.symptoms,
       actions: worstSurface?.actions || translationRules.defaults.actions,
       confidence: worstSurface ? worstSurface.confidence : 0.4,
       updated_at: now.toISOString(),
@@ -424,6 +455,7 @@ export async function getCasualStatus(options: { appId: string }): Promise<Exper
       official_notices: officialNotices,
       official_page: {
         exists: hasOfficialFeed,
+        kind: endpointOnly ? 'endpoint' : 'status_page',
         url: providerService.getProvider(app.providerId)?.statusPageUrl,
         read_at: official?.lastUpdated || undefined,
         // The provider's page-wide summary line ("1 ongoing incident") is not

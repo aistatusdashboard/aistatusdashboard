@@ -36,7 +36,7 @@ export const APP_DESCRIPTIONS: Record<string, string> = {
   manus: "Manus is an AI agent that autonomously plans and carries out multi-step tasks on the web.",
   minimax: "MiniMax is a Chinese AI lab offering a chat assistant plus image, video and audio generation.",
   'canva-ai': "Canva AI brings generative design, image and writing tools into the Canva design platform.",
-  muse: "Muse (muse.ai) is an AI-powered platform for hosting, searching and working with video.",
+  muse: "Muse is Meta's personal AI agent: it carries out tasks for you across your apps, messages and the web.",
   heygen: "HeyGen is an AI video platform for generating avatar and spokesperson videos from a script.",
   synthesia: "Synthesia is an AI video platform for creating presenter-led videos with digital avatars.",
   bedrock:

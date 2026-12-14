@@ -85,6 +85,9 @@ export type ExperienceStatus = {
   // last read it. The verdict is nothing more than this.
   official_page: {
     exists: boolean;
+    // 'endpoint': the provider publishes no status page, so all we read is
+    // whether its servers answer. That is not the provider reporting anything.
+    kind?: 'status_page' | 'endpoint';
     url?: string;
     read_at?: string;
     says?: string;

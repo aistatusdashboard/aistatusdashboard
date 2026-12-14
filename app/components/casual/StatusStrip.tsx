@@ -30,7 +30,7 @@ function describe(day: StripDay): string {
 
 // One bar per day for the last 30 days, coloured by the worst status the
 // provider itself reported that day. Server-rendered, no client script.
-export default function StatusStrip({ days, name, provider }: { days: StripDay[]; name: string; provider: string }) {
+export default function StatusStrip({ days, name, provider, endpointOnly = false }: { days: StripDay[]; name: string; provider: string; endpointOnly?: boolean }) {
   const read = days.filter((d) => d.level === 'up' || d.level === 'wobbly' || d.level === 'down');
   if (!read.length) return null;
   const troubled = read.filter((d) => d.level !== 'up').length;
@@ -62,7 +62,11 @@ export default function StatusStrip({ days, name, provider }: { days: StripDay[]
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-sm bg-amber-500" />Having issues</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-sm bg-rose-500" />Down</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-sm bg-slate-200 dark:bg-slate-700" />No reading</span>
-        <span>Each bar is one day of {provider}&apos;s own reported status, read every 5 minutes.</span>
+        <span>
+          {endpointOnly
+            ? `Each bar is one day of our check that ${name}'s servers answer. ${provider} publishes no status of its own.`
+            : `Each bar is one day of ${provider}'s own reported status, read every 5 minutes.`}
+        </span>
       </p>
     </section>
   );
