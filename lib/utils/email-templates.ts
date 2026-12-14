@@ -82,12 +82,31 @@ export function renderEmailTemplate(
     const safeUnsub = escapeHtml(unsubscribeUrl);
     const safeName = escapeHtml(providerName);
 
-    const phrase = statusPhrase(currentStatus);
-    const subject = `${providerName} ${phrase.subject}`;
+    // Apps with no status page: the alert comes from visitor reports, and
+    // must not read as if the company announced anything.
+    const fromReports = data.basis === 'reports';
+    const reportCount = Number(data.reportCount) > 0 ? Number(data.reportCount) : null;
+    const recovered = !['degraded', 'partial_outage', 'down', 'major_outage', 'maintenance'].includes(currentStatus);
+    const phrase = fromReports
+      ? recovered
+        ? {
+            label: 'Reports have stopped',
+            subject: 'reports have stopped',
+            color: '#0a7d46',
+            body: (name: string) => `People have stopped reporting problems with ${name}. Its maker publishes no status page, so we cannot confirm a fix; if it still fails for you, a refresh or a new chat usually clears it.`,
+          }
+        : {
+            label: 'People are reporting problems',
+            subject: 'is not working for many people',
+            color: '#8a6d00',
+            body: (name: string) => `${reportCount ? `${reportCount} people` : 'Many people'} reported problems with ${name} on AI Status in the last 10 minutes. Its maker publishes no status page, so this comes from those reports, not from the company. It is probably not you. We'll email again when the reports stop.`,
+          }
+      : statusPhrase(currentStatus);
+    const subject = fromReports && recovered ? `${providerName}: ${phrase.subject}` : `${providerName} ${phrase.subject}`;
     const html = shell(
       subject,
       `<p style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${phrase.color};font-weight:700;">${escapeHtml(phrase.label)}</p>
-      <h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;">${safeName} ${escapeHtml(phrase.subject)}</h1>
+      <h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;">${escapeHtml(subject)}</h1>
       <p style="margin:0 0 18px;font-size:16px;color:#374151;">${escapeHtml(phrase.body(providerName))}</p>
       <p style="margin:0 0 6px;">
         <a href="${safeAppUrl}" style="display:inline-block;background:#111827;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:10px;">
@@ -98,7 +117,7 @@ export function renderEmailTemplate(
        ${unsubscribeUrl ? `<a href="${safeUnsub}" style="color:#6b7280;">Unsubscribe</a> in one click.` : ''}`
     );
     const text = [
-      `${providerName} ${phrase.subject}`,
+      subject,
       ``,
       phrase.body(providerName),
       `See what's affected: ${appUrl}`,

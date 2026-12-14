@@ -84,7 +84,7 @@ export function officialSignal(status: string | undefined): ExperienceSignal {
 // Providers whose page we read. A provider with no source publishes nothing.
 /** True when all we have for a provider is a reachability check: it publishes
  *  no status page (Muse, Character.AI, Dreamina...). */
-const REPORT_SURGE_MIN = 10;
+export const REPORT_SURGE_MIN = 10;
 
 export function providerIsEndpointOnly(providerId: string): boolean {
   const sources = ((sourcesConfig as { sources: Array<{ providerId: string; platform?: string }> }).sources || []).filter(
@@ -526,6 +526,20 @@ async function loadRecentReports(): Promise<FirebaseFirestore.DocumentData[]> {
   })();
   recentReportsShared = { at: now, promise };
   return promise;
+}
+
+/** Distinct people (not clicks) who reported a problem with each app in the
+ *  last ten minutes. Used by the alert cycle for apps with no status page. */
+export async function countRecentReporters(): Promise<Record<string, number>> {
+  const since = Date.now() - REPORT_WINDOW_MINUTES * 60 * 1000;
+  const people: Record<string, Set<string>> = {};
+  for (const report of await loadRecentReports()) {
+    if (report.issue !== true || report.isSelfTest) continue;
+    const at = report.createdAt?.toDate?.()?.getTime?.() || 0;
+    if (at < since) continue;
+    (people[report.appId] ||= new Set()).add(String(report.clientHash || Math.random()));
+  }
+  return Object.fromEntries(Object.entries(people).map(([appId, set]) => [appId, set.size]));
 }
 
 async function getReportSummary(appId: string, surfaces: ExperienceSurfaceId[]): Promise<ExperienceReportSummary> {

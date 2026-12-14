@@ -37,6 +37,10 @@ export interface StatusResult {
     statusPageUrl?: string;
     details?: string;
     aliases?: string[];
+    // Set when the status comes from visitor reports, not from the provider
+    // (apps with no status page). Alerts then say so.
+    basis?: 'reports';
+    reportCount?: number;
 }
 
 export interface StatusHistoryRecord extends StatusResult {

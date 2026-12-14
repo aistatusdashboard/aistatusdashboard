@@ -97,6 +97,8 @@ export class NotificationService {
                         previousStatus: previous.status,
                         currentStatus: current.status,
                         type,
+                        basis: current.basis || null,
+                        reportCount: current.reportCount || null,
                         timestamp: new Date().toISOString(),
                         statusPageUrl: current.statusPageUrl || '',
                         appUrl: `${siteUrl}/${appIdForProvider(current.id)}`,
@@ -120,8 +122,11 @@ export class NotificationService {
     private async sendPush(current: StatusResult, type: string) {
         try {
             const name = current.displayName || current.name;
-            const text =
-                type === 'recovery'
+            const text = current.basis === 'reports'
+                ? type === 'recovery'
+                    ? { title: `Reports about ${name} have stopped`, body: 'People have stopped reporting problems. The company has no status page, so we cannot confirm a fix.' }
+                    : { title: `People are reporting problems with ${name}`, body: `${current.reportCount || 'Many'} people reported problems in the last 10 minutes. It is probably not you.` }
+                : type === 'recovery'
                     ? { title: `${name} is back up`, body: 'The provider reports it is working normally again.' }
                     : type === 'incident'
                       ? { title: `${name} is down`, body: 'The provider reports an outage. It is probably not you.' }

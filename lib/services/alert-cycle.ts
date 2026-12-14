@@ -3,6 +3,7 @@ import { providerService } from '@/lib/services/providers';
 import { evaluateAlert } from '@/lib/services/alert-state';
 import { notificationService } from '@/lib/services/notifications';
 import { hasScope, type StatusScope } from '@/lib/services/app-scope';
+import { countRecentReporters, providerIsEndpointOnly, REPORT_SURGE_MIN } from '@/lib/services/casual';
 import type { ProviderStatusDoc } from '@/lib/services/provider-status-docs';
 import type { ProviderStatus, StatusResult } from '@/lib/types';
 import { log } from '@/lib/utils/logger';
@@ -55,12 +56,23 @@ export function alertStatus(doc: ProviderStatusDoc, nowMs: number): ProviderStat
 
 export async function runAlertCycle(docs: ProviderStatusDoc[], now = new Date()): Promise<{ checked: number; announced: number }> {
   let announced = 0;
+  const reporterCounts = await countRecentReporters().catch(() => ({}) as Record<string, number>);
   await Promise.all(
     docs.map(async (doc) => {
       try {
-        const status = alertStatus(doc, now.getTime());
+        let status = alertStatus(doc, now.getTime());
+        // An app with no status page (Muse, Character.AI...) never changes in
+        // the feed: all we read is that its servers answer. Its subscribers
+        // were never told anything - Muse had 31 confirmed and no alert ever.
+        // For those apps a sustained surge of reporters counts as "having
+        // issues". The same persistence rules apply (30 minutes before the
+        // first email, 10 before the all-clear), so a brief burst sends nothing.
+        const endpointOnly = providerIsEndpointOnly(doc.id);
+        const reporters = endpointOnly ? reporterCounts[primaryApp(doc.id)?.id || ''] || 0 : 0;
+        if (endpointOnly && status === 'operational' && reporters >= REPORT_SURGE_MIN) status = 'degraded';
         const decision = await evaluateAlert(doc.id, status, now);
         if (!decision.notify) return;
+        const fromReports = endpointOnly && (status === 'degraded' || decision.from === 'degraded');
         const provider = providerService.getProvider(doc.id);
         const current: StatusResult = {
           id: doc.id,
@@ -70,6 +82,7 @@ export async function runAlertCycle(docs: ProviderStatusDoc[], now = new Date())
           responseTime: 0,
           lastChecked: now.toISOString(),
           statusPageUrl: provider?.statusPageUrl || '',
+          ...(fromReports ? { basis: 'reports' as const, reportCount: reporters } : {}),
         };
         announced++;
         await notificationService.notifyStatusChange(current, { ...current, status: decision.from });
