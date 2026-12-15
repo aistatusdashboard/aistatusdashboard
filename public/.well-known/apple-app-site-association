@@ -1,0 +1,80 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "WTU7K8X486.com.aistatusdashboard.app"
+        ],
+        "components": [
+          {
+            "/": "/api/*",
+            "exclude": true
+          },
+          {
+            "/": "/mcp",
+            "exclude": true
+          },
+          {
+            "/": "/auth/*",
+            "exclude": true
+          },
+          {
+            "/": "/__/*",
+            "exclude": true
+          },
+          {
+            "/": "/badge/*",
+            "exclude": true
+          },
+          {
+            "/": "/og/*",
+            "exclude": true
+          },
+          {
+            "/": "/embed",
+            "exclude": true
+          },
+          {
+            "/": "/status.json",
+            "exclude": true
+          },
+          {
+            "/": "/rss.xml",
+            "exclude": true
+          },
+          {
+            "/": "/sitemap.xml",
+            "exclude": true
+          },
+          {
+            "/": "/robots.txt",
+            "exclude": true
+          },
+          {
+            "/": "/sw.js",
+            "exclude": true
+          },
+          {
+            "/": "/webmcp.js",
+            "exclude": true
+          },
+          {
+            "/": "/manifest.json",
+            "exclude": true
+          },
+          {
+            "/": "/offline.html",
+            "exclude": true
+          },
+          {
+            "/": "/.well-known/*",
+            "exclude": true
+          },
+          {
+            "/": "*"
+          }
+        ]
+      }
+    ]
+  }
+}
