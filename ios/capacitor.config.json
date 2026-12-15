@@ -1,0 +1,29 @@
+{
+  "appId": "com.aistatusdashboard.app",
+  "appName": "AI Status",
+  "webDir": "www",
+  "ios": {
+    "path": "xcode",
+    "backgroundColor": "#0B1021",
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false,
+    "appendUserAgent": "AIStatusiOS/1.0.0 AppShell"
+  },
+  "server": {
+    "url": "https://aistatusdashboard.com/?source=ios",
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "aistatusdashboard.com"
+    ]
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
+}

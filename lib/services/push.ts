@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { getDb } from '@/lib/db/firestore';
 import { log } from '@/lib/utils/logger';
 import appsConfig from '@/lib/casual/apps.json';
+import { isApnsToken, sendApns, type ApnsDevice } from '@/lib/services/apns';
 
 // Web push: "tell this device when an app goes down or recovers".
 //
@@ -11,9 +12,15 @@ import appsConfig from '@/lib/casual/apps.json';
 // subscription names. There are no accounts on this site, so no user id.
 // A push service that answers 404 or 410 means the subscription is gone; the
 // record is deleted then.
+//
+// The iOS app has no web push. Its devices are stored in the same collection,
+// keyed by a hash of 'apns:' + the device token, with `apns: { token, bundleId,
+// environment }` in place of `endpoint` and `keys`, and are sent to through
+// APNs (lib/services/apns.ts). A token Apple reports as gone is deleted too.
 const COLLECTION = 'pushSubscriptions';
 export const TEST_TOPIC = 'test';
 const MAX_TOPICS = 80;
+export const IOS_BUNDLE_ID = 'com.aistatusdashboard.app';
 
 const PROVIDER_IDS = new Set((appsConfig.apps as Array<{ providerId: string }>).map((app) => app.providerId));
 
@@ -52,6 +59,17 @@ export function validSubscription(value: any): value is PushSubscriptionInput {
   return Boolean(value.keys && typeof value.keys.p256dh === 'string' && typeof value.keys.auth === 'string' && value.keys.p256dh.length < 300 && value.keys.auth.length < 100);
 }
 
+export const apnsId = (token: string) => createHash('sha256').update('apns:' + token).digest('hex');
+
+export function validApnsDevice(value: any): value is ApnsDevice {
+  return Boolean(
+    value &&
+      isApnsToken(value.token) &&
+      value.bundleId === IOS_BUNDLE_ID &&
+      (value.environment === 'production' || value.environment === 'development')
+  );
+}
+
 export function cleanTopics(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   const out = new Set<string>();
@@ -82,17 +100,51 @@ export async function removeSubscription(endpoint: string): Promise<void> {
   await getDb().collection(COLLECTION).doc(endpointId(endpoint)).delete();
 }
 
+/** The same as saveSubscription, for a device of the iOS app. */
+export async function saveApnsDevice(device: ApnsDevice, topics: string[]): Promise<void> {
+  const token = device.token.toLowerCase();
+  const ref = getDb().collection(COLLECTION).doc(apnsId(token));
+  if (!topics.length) {
+    await ref.delete();
+    return;
+  }
+  const existing = await ref.get();
+  await ref.set({
+    apns: { token, bundleId: device.bundleId, environment: device.environment },
+    topics,
+    createdAt: existing.exists ? existing.data()?.createdAt || new Date() : new Date(),
+    updatedAt: new Date(),
+  });
+}
+
+export async function removeApnsDevice(token: string): Promise<void> {
+  await getDb().collection(COLLECTION).doc(apnsId(token.toLowerCase())).delete();
+}
+
 export type PushMessage = { title: string; body: string; url: string; tag?: string };
 
 /** Send one message to every device subscribed to a topic. */
 export async function sendPushToTopic(topic: string, message: PushMessage): Promise<{ sent: number; removed: number; failed: number }> {
   const result = { sent: 0, removed: 0, failed: 0 };
   const webpush = await pushClient();
-  if (!webpush) return result;
   const snapshot = await getDb().collection(COLLECTION).where('topics', 'array-contains', topic).get();
   await Promise.all(
     snapshot.docs.map(async (doc) => {
       const data = doc.data();
+      if (data.apns) {
+        const outcome = await sendApns(data.apns, message);
+        if (outcome.ok) {
+          result.sent++;
+        } else if (outcome.gone) {
+          await doc.ref.delete().catch(() => {});
+          result.removed++;
+        } else {
+          result.failed++;
+          log('warn', 'APNs send failed', { statusCode: outcome.status, reason: outcome.reason, topic });
+        }
+        return;
+      }
+      if (!webpush) return;
       try {
         await webpush.sendNotification(
           { endpoint: data.endpoint, keys: data.keys },

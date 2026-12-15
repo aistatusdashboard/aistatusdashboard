@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The generated iOS shell is not part of the site: keep its files out of class scanning. */
+@source not "../ios";
 
 /* Dark mode follows the .dark class on <html>, as in the Tailwind v3 config. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -84,6 +86,12 @@
   --surface-strong: 220 22% 20%;
   --brand: 198 78% 55%;
   --brand-2: 28 88% 60%;
+}
+
+/* Inside the iOS app (its shell puts this class on <html> before first paint):
+   hide what only applies to the Android app or to installing from a browser. */
+html.app-shell-ios [data-hide-in-ios-app] {
+  display: none !important;
 }
 
 /* Base styles with error handling */

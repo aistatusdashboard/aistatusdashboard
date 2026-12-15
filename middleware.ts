@@ -25,6 +25,8 @@ function getCanonicalHost(): string {
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  // Apple fetches this file and accepts no redirect for it.
+  if (path === '/.well-known/apple-app-site-association') return NextResponse.next();
   const canonicalHost = getCanonicalHost();
   // Behind App Hosting / Google Frontend the `host` header is the internal
   // Cloud Run host, not the domain the visitor typed — the real one arrives in

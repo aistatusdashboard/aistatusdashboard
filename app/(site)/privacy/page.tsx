@@ -9,8 +9,10 @@ export const metadata = {
 
 // Every statement here must match what the code does. When the code changes
 // (what is stored, for how long, or who processes it), change this page and
-// the date below, and the Data safety form in Play Console with it.
-const UPDATED = '4 December 2026';
+// the date below, and the Data safety form in Play Console and the App Privacy
+// answers in App Store Connect with it. Sentences that name the Android app are
+// marked data-hide-in-ios-app: they stay on the web and are hidden in the iOS app.
+const UPDATED = '15 December 2026';
 const CONTACT = 'hello@aistatusdashboard.com';
 
 const h2 = 'text-base font-semibold text-slate-900 dark:text-white';
@@ -24,7 +26,8 @@ export default function PrivacyPage() {
         <header className="pt-4 space-y-3">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Privacy Policy</h1>
           <p className="text-base text-slate-600 dark:text-slate-300">
-            This covers the website aistatusdashboard.com and the AI Status Android app, which shows the same site.
+            This covers the website aistatusdashboard.com<span data-hide-in-ios-app>, the AI Status Android app</span>{' '}
+            and the AI Status iOS app, which show the same site.
             Minimal by design: there are no accounts, and nothing is sold.
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">Last updated: {UPDATED}</p>
@@ -62,7 +65,9 @@ export default function PrivacyPage() {
           <p>
             <strong className={strong}>Notifications on this device.</strong> If you turn on notifications for an app,
             we store your browser&apos;s push address (a URL issued by your browser&apos;s push service), its encryption
-            keys, and the apps you chose. It is not linked to a name or an email address.
+            keys, and the apps you chose. In the iOS app, we store instead the device token that the Apple Push
+            Notification service issues to the app, and the apps you chose. Neither is linked to a name or an email
+            address.
           </p>
           <p>
             <strong className={strong}>Analytics.</strong> We use Google Analytics. If you accept it in the cookie
@@ -80,8 +85,9 @@ export default function PrivacyPage() {
           <p>
             Your browser keeps your dark-mode choice, your cookie choice, the list of apps you turned notifications on
             for, and, so the app can show something without a connection, a copy of the last pages you opened (up to
-            40). None of this is sent to us. Clearing the site&apos;s data in your browser, or uninstalling the app and
-            clearing Chrome&apos;s data for the site, removes it.
+            40). None of this is sent to us. Clearing the site&apos;s data in your browser
+            <span data-hide-in-ios-app>, or uninstalling the Android app and clearing Chrome&apos;s data for the site,</span>{' '}
+            removes it. Deleting the iOS app removes what it kept.
           </p>
         </section>
 
@@ -93,7 +99,8 @@ export default function PrivacyPage() {
             <li>Google Analytics (as described above)</li>
             <li>
               Your browser&apos;s push service, such as Google&apos;s Firebase Cloud Messaging for Chrome, Mozilla for
-              Firefox or Apple for Safari (delivering notifications you turned on)
+              Firefox or Apple for Safari, and the Apple Push Notification service for the iOS app (delivering
+              notifications you turned on)
             </li>
           </ul>
           <p>
@@ -112,8 +119,8 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className={strong}>Notifications:</strong> until you turn them off on the app&apos;s page, which
-              deletes the record, or until your browser&apos;s push service tells us the address has expired, when we
-              delete it automatically.
+              deletes the record (in the iOS app, the stored device token), or until your browser&apos;s push service
+              or Apple tells us the address or token has expired, when we delete it automatically.
             </li>
             <li>
               <strong className={strong}>Reports:</strong> kept as anonymous statistics. They cannot be traced back to

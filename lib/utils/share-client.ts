@@ -2,6 +2,7 @@
 // falls back to copying the link. Every shared URL is UTM-tagged so GA can
 // attribute visits that arrive via a shared link (utm_campaign=app_share).
 import { trackEvent } from '@/lib/utils/analytics-client';
+import { appShell } from '@/lib/utils/app-shell-client';
 
 const BASE = 'https://aistatusdashboard.com';
 
@@ -16,10 +17,13 @@ export function buildShareUrl(path: string, where: string): string {
 
 function deviceKind(): 'phone' | 'desktop' {
   if (typeof navigator === 'undefined') return 'desktop';
+  // The iOS app, whatever user agent its web view reports (an iPad's can say Macintosh).
+  if (appShell()) return 'phone';
   return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'phone' : 'desktop';
 }
 
 export function canWebShare(): boolean {
+  if (appShell()?.share) return true;
   return typeof navigator !== 'undefined' && typeof (navigator as any).share === 'function';
 }
 
@@ -33,7 +37,10 @@ export async function shareOrCopy(opts: { text: string; path: string; where: str
   const device = deviceKind();
   if (canWebShare()) {
     try {
-      await (navigator as any).share({ text: opts.text, url });
+      // In the iOS app this is the native share sheet.
+      const nativeShare = appShell()?.share;
+      if (nativeShare) await nativeShare({ text: opts.text, url });
+      else await (navigator as any).share({ text: opts.text, url });
       trackEvent('share_success', { metadata: { method: 'web_share', where: opts.where, device } });
       return 'web_share';
     } catch (e: any) {

@@ -2,15 +2,20 @@
 
 import { useEffect, useState } from 'react';
 import { trackEvent } from '@/lib/utils/analytics-client';
+import { inIosApp, registerApnsDevice, storedApnsDevice, whenAppShell, type ApnsDevice } from '@/lib/utils/app-shell-client';
 
 // One switch per app page: "notify this device when <app> goes down or
 // recovers". The device has a single push subscription; the topics it wants
 // (provider ids) are kept in localStorage and sent whole to the server on every
 // change, so turning the last one off removes the server record too.
+//
+// In the iOS app the device is an Apple push token from the app's shell
+// (window.AppShell.push) instead of a browser push subscription; the topics,
+// the endpoint and everything the visitor sees are the same.
 const STORAGE_KEY = 'ai-status-push-topics-v1';
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || '';
 
-function readTopics(): string[] {
+export function readTopics(): string[] {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     return Array.isArray(raw) ? raw.filter((t) => typeof t === 'string') : [];
@@ -38,6 +43,20 @@ export default function PushToggle({ topic, name }: { topic: string; name: strin
   const [note, setNote] = useState('');
 
   useEffect(() => {
+    if (inIosApp()) {
+      let cancelled = false;
+      whenAppShell()
+        .then(async (shell) => {
+          if (cancelled || !shell?.push?.supported) return;
+          setSupported(true);
+          const device = await shell.push.current().catch(() => null);
+          if (!cancelled) setOn(Boolean(device) && readTopics().includes(topic));
+        })
+        .catch(() => {});
+      return () => {
+        cancelled = true;
+      };
+    }
     const ok = Boolean(PUBLIC_KEY) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     setSupported(ok);
     if (!ok) return;
@@ -53,8 +72,34 @@ export default function PushToggle({ topic, name }: { topic: string; name: strin
     setBusy(true);
     setNote('');
     try {
-      const registration = await navigator.serviceWorker.ready;
       const want = !on;
+      const shell = inIosApp() ? await whenAppShell() : null;
+      if (shell?.push?.supported) {
+        let device: ApnsDevice | null;
+        if (want) {
+          try {
+            device = await shell.push.enable();
+          } catch (error: any) {
+            if (error?.name !== 'NotAllowedError') throw error;
+            setNote('Notifications are turned off for AI Status. Allow them in iOS Settings, then try again.');
+            return;
+          }
+        } else {
+          device = (await shell.push.current().catch(() => null)) || storedApnsDevice();
+        }
+        const topics = new Set(readTopics());
+        if (want) topics.add(topic);
+        else topics.delete(topic);
+        const list = [...topics];
+        if (device) await registerApnsDevice(device, list);
+        // Nothing left to be told about: stop the device's notifications too.
+        if (!list.length) await shell.push.disable().catch(() => {});
+        writeTopics(list);
+        setOn(want);
+        trackEvent(want ? 'push_enabled' : 'push_disabled', { metadata: { topic } });
+        return;
+      }
+      const registration = await navigator.serviceWorker.ready;
       if (want) {
         const permission = await Notification.requestPermission();
         if (permission !== 'granted') {

@@ -12,6 +12,7 @@ import { GoogleAnalytics as GA4Script } from '@next/third-parties/google';
 import InteractionTracker from './components/InteractionTracker';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import ServiceWorkerClient from './components/ServiceWorkerClient';
+import AppShellPushSync from './components/AppShellPushSync';
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-ZV3PS0MPQ7';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aistatusdashboard.com';
@@ -186,6 +187,7 @@ window.gtag = gtag;
         </ErrorBoundary>
 
         <ServiceWorkerClient />
+        <AppShellPushSync />
       </body>
     </html>
   );

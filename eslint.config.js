@@ -9,6 +9,7 @@ module.exports = [
       'test-results-all/**',
       '.ai/**',
       'public/sdk/**',
+      'ios/**',
     ],
   },
   ...nextConfig,
