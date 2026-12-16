@@ -47,6 +47,15 @@ env:
     value: "mailto:hello@aistatusdashboard.com"
   - variable: VAPID_PRIVATE_KEY
     secret: "VAPID_PRIVATE_KEY"
+  # Push for the iOS app (APNs, lib/services/apns.ts). The team ID and key ID
+  # are identifiers, not secrets; the .p8 auth key is in Secret Manager as
+  # APNS_PRIVATE_KEY.
+  - variable: APNS_TEAM_ID
+    value: "WTU7K8X486"
+  - variable: APNS_KEY_ID
+    value: "LQS8BD9WJM"
+  - variable: APNS_PRIVATE_KEY
+    secret: "APNS_PRIVATE_KEY"
   - variable: APP_ALLOW_OPEN_CRON
     value: "false"
   - variable: PROBE_ENABLED
