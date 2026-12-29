@@ -52,7 +52,10 @@ function baseWeight(severity: string | undefined): number {
 // For the cross-provider ranking, cap the weight when the incident text plainly
 // describes a partial degradation rather than a full outage — so the comparison
 // is apples-to-apples and doesn't punish providers who label honestly.
-const DEGRADATION_HINT = /elevated (error|latenc)|increased (error|latenc)|degrad|slow|partial|minor|intermittent|error rate/i;
+// Moonshot (Kimi) and MiniMax write titles in Chinese, so the same terms are
+// listed in Chinese: error rate, latency, speed dropping, fluctuating, partial.
+const DEGRADATION_HINT =
+  /elevated (error|latenc)|increased (error|latenc)|degrad|slow|partial|minor|intermittent|error rate|错误率|延迟|速度.*下降|波动|部分/i;
 function severityWeight(severity: string | undefined, title?: string): number {
   const w = baseWeight(severity);
   if (w >= 1 && title && DEGRADATION_HINT.test(title)) return 0.15;

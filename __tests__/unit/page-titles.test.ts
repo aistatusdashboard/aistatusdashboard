@@ -6,6 +6,7 @@ jest.mock('@/lib/services/casual', () => ({
   getCasualStatus: jest.fn(async () => ({ overall_status: 'operational' })),
 }));
 
+import { incidentNoun } from '@/lib/services/reliability';
 import { getIncidentById } from '@/lib/services/public-data';
 import { generateMetadata as incidentMetadata } from '@/app/(site)/incidents/[incident_id]/page';
 import { generateMetadata as appMetadata } from '@/app/(site)/[appId]/page';
@@ -40,6 +41,19 @@ describe('page titles', () => {
     expect(await titleOf({ severity: undefined })).toContain('DeepSeek incident,');
     expect(await titleOf({ title: 'Elevated error rates' })).toContain('DeepSeek incident,');
     expect(await titleOf({ severity: 'maintenance' })).toContain('DeepSeek maintenance,');
+  });
+
+  it.each([
+    ['大语言模型 LLM 错误率升高', 'incident'],
+    ['Kimi Code K3 TTFT 响应延迟升高', 'incident'],
+    ['Kimi Code K3 OTPS 响应生成速度严重下降', 'incident'],
+    ['Kimi Code K3 模型服务持续波动', 'incident'],
+    ['DeepSeek 网页/API 部分中断', 'incident'],
+    ['短信登录异常', 'outage'],
+    ['API 服务可用性低', 'outage'],
+    ['Kimi Code K3 请求处理严重异常', 'outage'],
+  ])('reads the Chinese title %s as an %s', (title, noun) => {
+    expect(incidentNoun('major_outage', title)).toBe(noun);
   });
 
   it('keeps "is X down" on an incident that is still going on', async () => {
