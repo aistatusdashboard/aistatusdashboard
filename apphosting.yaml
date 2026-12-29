@@ -60,8 +60,6 @@ env:
     value: "false"
   - variable: PROBE_ENABLED
     value: "true"
-  - variable: PROBE_REAL_ENABLED
-    value: "true"
   - variable: GOOGLE_SITE_VERIFICATION
     value: "ueTuf7cizmQ207EZVX_RnvXzSW0FUqd_zAg7Kq2QpBU"
   - variable: GOOGLE_SITE_VERIFICATION_ALT
