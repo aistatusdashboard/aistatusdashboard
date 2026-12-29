@@ -7,6 +7,7 @@ import { providerService } from '@/lib/services/providers';
 import { intelligenceService } from '@/lib/services/intelligence';
 import { appForIncident } from '@/lib/casual/app-lookup';
 import { getCasualStatus } from '@/lib/services/casual';
+import { incidentNoun } from '@/lib/services/reliability';
 import { verdictKey } from '@/lib/ui/verdict';
 import { OG_BASE } from '@/lib/ui/metadata';
 import { formatTimeAgo } from '@/lib/utils/time';
@@ -87,7 +88,7 @@ export async function generateMetadata({
   const startedDate = incident?.startedAt
     ? new Date(incident.startedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     : null;
-  // A resolved incident is titled as what it is: a dated past outage. From Oct 4
+  // A resolved incident is titled as what it is: a dated past event. From Oct 4
   // to Dec 29 2026 these were titled "Is X down? X is up now", so hundreds of old
   // incidents competed with the app's own page for "is X down" (46 of them showed
   // for "github copilot down") and earned 23 clicks from 13,235 impressions in
@@ -101,14 +102,15 @@ export async function generateMetadata({
   const liveWord =
     liveKey === 'up' ? 'up' : liveKey === 'wobbly' ? 'having issues' : liveKey === 'down' ? 'down' : null;
   const resolvedNow = Boolean(incident?.resolvedAt);
+  const noun = incidentNoun(incident?.severity, incident?.title);
   const title = incident
     ? resolvedNow
-      ? `${appName} outage${startedDate ? `, ${startedDate}` : ''}: ${incident.title}`
-      : `Is ${appName} down? Ongoing ${appName} outage${startedDate ? ` since ${startedDate}` : ''}`
+      ? `${appName} ${noun}${startedDate ? `, ${startedDate}` : ''}: ${incident.title}`
+      : `Is ${appName} down? Ongoing ${appName} ${noun}${startedDate ? ` since ${startedDate}` : ''}`
     : `Incident ${safeId}`;
   const description = incident
     ? resolvedNow
-      ? `${appName} is ${liveWord || 'operational'} right now. This ${appName} outage${startedDate ? ` from ${startedDate}` : ''} is resolved: ${summarizeIncident(incident)}`
+      ? `${appName} is ${liveWord || 'operational'} right now. This ${appName} ${noun}${startedDate ? ` from ${startedDate}` : ''} is resolved: ${summarizeIncident(incident)}`
       : `${appName} is ${liveWord || 'having problems'} right now — ongoing incident${startedDate ? ` since ${startedDate}` : ''}: ${summarizeIncident(incident)}`
     : summarizeIncident(incident);
 

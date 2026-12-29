@@ -14,6 +14,7 @@ const incident = {
   incident_id: 'deepseek:1',
   providerId: 'deepseek',
   title: 'Login failures',
+  severity: 'major_outage',
   status: 'resolved',
   startedAt: '2026-12-14T10:00:00.000Z',
   updatedAt: '2026-12-14T12:00:00.000Z',
@@ -30,6 +31,15 @@ describe('page titles', () => {
     const meta = await forIncident({ resolvedAt: '2026-12-14T12:00:00.000Z' });
     expect(meta.title).toBe('DeepSeek outage, Dec 14, 2026: Login failures');
     expect(meta.description).toMatch(/^DeepSeek is up right now\./);
+  });
+
+  it('says "outage" only for a real outage', async () => {
+    const resolvedAt = '2026-12-14T12:00:00.000Z';
+    const titleOf = async (data: object) => (await forIncident({ resolvedAt, ...data })).title;
+    expect(await titleOf({ severity: 'degraded' })).toBe('DeepSeek incident, Dec 14, 2026: Login failures');
+    expect(await titleOf({ severity: undefined })).toContain('DeepSeek incident,');
+    expect(await titleOf({ title: 'Elevated error rates' })).toContain('DeepSeek incident,');
+    expect(await titleOf({ severity: 'maintenance' })).toContain('DeepSeek maintenance,');
   });
 
   it('keeps "is X down" on an incident that is still going on', async () => {

@@ -60,6 +60,13 @@ function severityWeight(severity: string | undefined, title?: string): number {
   return w;
 }
 
+// What to call an incident in a title: "outage" only when the ranking above
+// counts it as one, so a minor problem is not announced as an outage.
+export function incidentNoun(severity: string | undefined, title?: string): 'outage' | 'incident' | 'maintenance' {
+  if (severity === 'maintenance') return 'maintenance';
+  return severityWeight(severity, title) >= 0.5 ? 'outage' : 'incident';
+}
+
 // Providers whose only source is a public endpoint (up/down probe) can never
 // record an incident, so a perfect uptime for them is absence of data, not
 // evidence of reliability. Flag them so the ranking can say so.
