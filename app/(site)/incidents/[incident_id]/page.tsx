@@ -87,11 +87,12 @@ export async function generateMetadata({
   const startedDate = incident?.startedAt
     ? new Date(incident.startedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     : null;
-  // These pages rank for "is <app> down" but are mostly resolved past incidents,
-  // so they looked like stale news in the SERP and got ~0% CTR. Lead the title +
-  // snippet with the app's CURRENT status so the result answers the live question
-  // ("is it down now?") and earns the click, with the dated past incident as
-  // context. Also stops an old incident from masquerading as a current outage.
+  // A resolved incident is titled as what it is: a dated past outage. From Oct 4
+  // to Dec 29 2026 these were titled "Is X down? X is up now", so hundreds of old
+  // incidents competed with the app's own page for "is X down" (46 of them showed
+  // for "github copilot down") and earned 23 clicks from 13,235 impressions in
+  // December. "Is X down?" now belongs to the app page, and to an incident only
+  // while it is still going on. The description still gives the current status.
   const about = incident ? appForIncident(incident) : null;
   const appName = about?.appName ?? null;
   const appId = about?.appId ?? null;
@@ -102,7 +103,7 @@ export async function generateMetadata({
   const resolvedNow = Boolean(incident?.resolvedAt);
   const title = incident
     ? resolvedNow
-      ? `Is ${appName} down? ${appName} is ${liveWord || 'back up'} now${startedDate ? ` — ${startedDate} outage` : ''}`
+      ? `${appName} outage${startedDate ? `, ${startedDate}` : ''}: ${incident.title}`
       : `Is ${appName} down? Ongoing ${appName} outage${startedDate ? ` since ${startedDate}` : ''}`
     : `Incident ${safeId}`;
   const description = incident
@@ -252,7 +253,7 @@ export default async function IncidentDetailPage({
           {appId && (
             <p className="text-sm">
               <Link href={`/${appId}`} className="underline text-slate-700 dark:text-slate-200">
-                See {appName}&apos;s live status →
+                Is {appName} down right now? See its live status →
               </Link>
             </p>
           )}

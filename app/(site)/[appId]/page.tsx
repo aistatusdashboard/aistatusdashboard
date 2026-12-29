@@ -41,7 +41,10 @@ type AppParams = { appId: string };
 // Unknown slugs (scanner bots, old links) 404 through notFound() below.
 export const dynamic = 'force-dynamic';
 
-const STATUS_FIRST_TITLES = new Set(['azure-openai', 'gemini-api', 'replicate', 'groq', 'cohere']);
+const STATUS_FIRST_TITLES = new Set([
+  'azure-openai', 'gemini-api', 'replicate', 'groq', 'cohere',
+  'chatgpt', 'claude', 'claude-code', 'character-ai',
+]);
 
 export async function generateMetadata({ params }: { params: Promise<AppParams> }): Promise<Metadata> {
   const { appId } = await params;
@@ -51,15 +54,18 @@ export async function generateMetadata({ params }: { params: Promise<AppParams> 
   // Most pages are found by "is X down". These are found by "X status":
   // Search Console, Aug 2025 - Dec 2026, impressions for "status" queries
   // against "down" queries - Azure OpenAI 122 v 2, Gemini API 85 v 9, Replicate
-  // 51 v 3, Groq 46 v 9, Cohere 29 v 0 (earned by their old /provider/ pages).
+  // 51 v 3, Groq 46 v 9, Cohere 29 v 0 (earned by their old /provider/ pages);
+  // and Dec 1-29 2026, "status"/"uptime" against "down" - ChatGPT 588 v 163,
+  // Character.AI 348 v 210, Claude 313 v 100, Claude Code 191 v 85.
   // Their title leads with the term people use; everyone else keeps the
   // original wording, which is what the working pages rank on.
   const statusFirst = STATUS_FIRST_TITLES.has(app.id);
   const title = statusFirst ? `${name} status: is it down? Live uptime` : `Is ${name} down? Live status & uptime`;
-  const description = statusFirst
-    ? `${name} status page: is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, with ${name}'s 30-day uptime and outage history.`
-    : providerIsEndpointOnly(app.providerId)
-      ? `Is ${name} down right now? ${app.providerDisplay} publishes no status page, so we check ${name}'s servers every few minutes and count reports from other users. Plus ${name}'s 30-day history.`
+  // No status page comes first: never promise a provider's official status there.
+  const description = providerIsEndpointOnly(app.providerId)
+    ? `Is ${name} down right now? ${app.providerDisplay} publishes no status page, so we check ${name}'s servers every few minutes and count reports from other users. Plus ${name}'s 30-day history.`
+    : statusFirst
+      ? `${name} status page: is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, with ${name}'s 30-day uptime and outage history.`
       : `Is ${name} down right now? ${app.providerDisplay}'s official status, read every 5 minutes, plus ${name}'s 30-day uptime and outage history.`;
   return {
     title,

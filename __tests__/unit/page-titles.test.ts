@@ -1,0 +1,50 @@
+jest.mock('next/headers', () => ({ headers: jest.fn(async () => new Map()) }));
+jest.mock('@/lib/db/firestore', () => ({ getDb: jest.fn() }));
+jest.mock('@/lib/services/public-data', () => ({ getIncidentById: jest.fn() }));
+jest.mock('@/lib/services/casual', () => ({
+  ...jest.requireActual('@/lib/services/casual'),
+  getCasualStatus: jest.fn(async () => ({ overall_status: 'operational' })),
+}));
+
+import { getIncidentById } from '@/lib/services/public-data';
+import { generateMetadata as incidentMetadata } from '@/app/(site)/incidents/[incident_id]/page';
+import { generateMetadata as appMetadata } from '@/app/(site)/[appId]/page';
+
+const incident = {
+  incident_id: 'deepseek:1',
+  providerId: 'deepseek',
+  title: 'Login failures',
+  status: 'resolved',
+  startedAt: '2026-12-14T10:00:00.000Z',
+  updatedAt: '2026-12-14T12:00:00.000Z',
+  updates: [],
+};
+const forIncident = async (data: object) => {
+  (getIncidentById as jest.Mock).mockResolvedValue({ ...incident, ...data });
+  return incidentMetadata({ params: { incident_id: 'deepseek:1' } });
+};
+const forApp = (appId: string) => appMetadata({ params: Promise.resolve({ appId }) });
+
+describe('page titles', () => {
+  it('leaves "is X down" to the app page once an incident is resolved', async () => {
+    const meta = await forIncident({ resolvedAt: '2026-12-14T12:00:00.000Z' });
+    expect(meta.title).toBe('DeepSeek outage, Dec 14, 2026: Login failures');
+    expect(meta.description).toMatch(/^DeepSeek is up right now\./);
+  });
+
+  it('keeps "is X down" on an incident that is still going on', async () => {
+    const meta = await forIncident({ status: 'investigating' });
+    expect(meta.title).toBe('Is DeepSeek down? Ongoing DeepSeek outage since Dec 14, 2026');
+  });
+
+  it('leads with "status" for the apps people search that way', async () => {
+    expect((await forApp('chatgpt')).title).toBe('ChatGPT status: is it down? Live uptime');
+    expect((await forApp('muse')).title).toBe('Is Muse down? Live status & uptime');
+  });
+
+  it('never promises an official status where the provider has none', async () => {
+    const meta = await forApp('character-ai');
+    expect(meta.title).toBe('Character.AI status: is it down? Live uptime');
+    expect(meta.description).toContain('publishes no status page');
+  });
+});
